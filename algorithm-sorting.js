@@ -130,7 +130,7 @@ function insertionSortSteps(values) {
   return steps;
 }
 
-function mergeSortSteps(values) {
+function mergeSortSteps(values, onCall) {
   const items = values.map((value, id) => ({ value, id }));
   const steps = [];
   let comparisons = 0;
@@ -143,9 +143,15 @@ function mergeSortSteps(values) {
   }
 
   function sort(start, end) {
-    if (end - start < 2) return;
+    if (start === end) return;
+    onCall?.({ phase: 'enter', start, end });
+    if (end - start === 1) {
+      onCall?.({ phase: 'return', result: items.slice(start, end) });
+      return;
+    }
     const middle = Math.floor((start + end) / 2);
     const range = { start, middle, end };
+    onCall?.({ phase: 'split', middle });
     record('mid = floor((lo + hi) / 2)',
       `앞 ${middle - start}개와 뒤 ${end - middle}개로 분할`, { range });
     sort(start, middle);
@@ -154,18 +160,21 @@ function mergeSortSteps(values) {
     let left = start;
     let right = middle;
     const buffer = [];
+    const sides = onCall && { left: items.slice(start, middle), right: items.slice(middle, end) };
     while (left < middle || right < end) {
       let takeLeft = right === end;
       if (left < middle && right < end) {
         const a = items[left];
         const b = items[right];
         takeLeft = a.value <= b.value;
+        onCall?.({ phase: 'compare', ...sides, buffer: [...buffer], active: [a.id, b.id], item: takeLeft ? a : b });
         comparisons++;
         record('a[left] <= a[right]', `${a.value}와 ${b.value} 비교`,
           { range, buffer, active: [a.id, b.id], source: takeLeft ? a.id : b.id });
       }
       const item = items[takeLeft ? left++ : right++];
       buffer.push(item);
+      onCall?.({ phase: 'copy', ...sides, buffer: [...buffer], active: [item.id], item });
       bufferWrites++;
       record(takeLeft ? 'temp[k] = a[left++]' : 'temp[k] = a[right++]',
         `${item.value}를 임시 배열에 복사`, { range, buffer, active: [item.id] });
@@ -175,6 +184,7 @@ function mergeSortSteps(values) {
     buffer.forEach((item, offset) => { items[start + offset] = item; });
     arrayWrites += buffer.length;
     record('a[lo:hi] = temp', `인덱스 ${start}~${end - 1}에 병합 결과 반영`, { range, buffer });
+    onCall?.({ phase: 'return', result: buffer });
   }
 
   sort(0, items.length);
@@ -525,4 +535,4 @@ if (typeof module !== 'undefined') {
   module.exports.quickSortSteps = quickSortSteps;
   module.exports.heapSortSteps = heapSortSteps;
 }
-if (typeof document !== 'undefined') mountSortingLesson();
+if (typeof document !== 'undefined' && document.querySelector('#sorting-lesson')) mountSortingLesson();

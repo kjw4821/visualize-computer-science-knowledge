@@ -1,0 +1,146 @@
+#divide-controls[hidden] {
+  display: none;
+}
+
+.divide-settings {
+  margin-bottom: 16px;
+}
+
+.divide-settings small {
+  flex-basis: 100%;
+}
+
+.divide-tree-scroll {
+  overflow-x: auto;
+  padding: 24px 16px;
+}
+
+#divide-tree {
+  width: max-content;
+  min-width: 100%;
+}
+
+#divide-tree ul {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#divide-tree li {
+  text-align: center;
+}
+
+#divide-tree li > ul::before,
+#divide-tree li > ul > li::before {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 0.75rem;
+  margin-inline: auto;
+  background: #d6c7e8;
+}
+
+#divide-tree li > ul {
+  position: relative;
+  padding-top: 0.75rem;
+}
+
+#divide-tree li > ul::before {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+#divide-tree li > ul > li {
+  border-top: 1px solid #d6c7e8;
+}
+
+.divide-arrow {
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin: -7px auto 6px;
+  border-right: 2px solid #7953a5;
+  border-bottom: 2px solid #7953a5;
+  transform: rotate(45deg);
+}
+
+.divide-node {
+  display: inline-block;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid #d6c7e8;
+  border-radius: 6px;
+  background: #f7f0fd;
+  color: #553d6e;
+}
+
+.divide-cells {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.divide-cells strong {
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  padding-inline: 4px;
+  border: 1px solid #d6c7e8;
+  border-radius: 6px;
+  background: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.divide-node[aria-current] .divide-cells:first-child strong,
+.divide-cells .is-highlighted {
+  border-color: #7953a5;
+  background: #7953a5;
+  color: #fff;
+}
+
+
+.divide-node small {
+  display: block;
+  margin-top: 4px;
+}
+
+.divide-node.is-complete {
+  border-color: #84b99f;
+  background: #d8eee2;
+  color: #24523f;
+}
+
+.divide-node[aria-current] {
+  outline: 2px solid #7953a5;
+  outline-offset: 2px;
+}
+
+#divide-progress-fill.running {
+  animation-duration: 1s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-entering > .divide-arrow {
+    animation: divide-arrow-descend 350ms ease-out both;
+  }
+}
+
+.divide-flight {
+  position: fixed;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  border: 1px solid #7953a5;
+  border-radius: 6px;
+  background: #7953a5;
+  color: #fff;
+  pointer-events: none;
+}
+
+@keyframes divide-arrow-descend {
+  from { opacity: 0; transform: translateY(-10px) rotate(45deg); }
+  to { opacity: 1; transform: translateY(0) rotate(45deg); }
+}
