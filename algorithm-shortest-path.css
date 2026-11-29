@@ -24,8 +24,8 @@
   padding: 0 24px;
 }
 
-#path-graph { display: block; width: min(100%, 560px); height: auto; margin: 0 auto; }
-#path-graph text { text-anchor: middle; font-weight: 700; fill: #553d6e; }
+:is(#path-graph, #mst-graph) { display: block; width: min(100%, 560px); height: auto; margin: 0 auto; }
+:is(#path-graph, #mst-graph) text { text-anchor: middle; font-weight: 700; fill: #553d6e; }
 #path-arrow path { fill: #66538b; }
 .path-edge line { stroke: #a995bb; stroke-width: 2; }
 .path-edge text {
@@ -46,7 +46,7 @@
   visibility: hidden;
 }
 .path-node.is-selected .path-node-ring { visibility: visible; }
-#path-graph .path-node.is-active text { fill: white; }
+:is(#path-graph, #mst-graph) .path-node.is-active text { fill: white; }
 .path-edge.is-active line { stroke: #7953a5; stroke-width: 4; }
 .path-node circle, .path-node text, .path-edge line, .path-table td, .path-table tbody th {
   transition: fill .35s, stroke .35s, stroke-width .35s, background-color .35s;

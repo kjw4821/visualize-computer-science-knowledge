@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="알고리즘 · 최소 신장 트리(MST) 수업 틀">
+  <meta name="description" content="알고리즘 · 최소 신장 트리(MST) 크루스칼·프림 실습">
   <title>최소 신장 트리(MST) · CS Knowledge</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="algorithm-shortest-path.css">
+  <link rel="stylesheet" href="algorithm-mst.css">
   <script src="algorithm-lesson.js" defer></script>
+  <script src="step-player.js" defer></script>
+  <script src="mst-model.js" defer></script>
+  <script src="algorithm-mst.js" defer></script>
 </head>
 <body>
   <header><a class="brand" href="index.html">CS Knowledge</a></header>
@@ -18,8 +23,62 @@
       <button type="button" id="tab-1" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">프림</button>
     </div>
     <section id="lesson-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
-      <div class="array-concept"><h2 id="lesson-topic">크루스칼</h2></div>
-      <div class="array-visual lesson-placeholder"><span class="preparing">준비 중</span><p>수업 내용을 준비 중입니다.</p></div>
+      <div class="array-concept">
+        <h2 id="lesson-topic">크루스칼</h2>
+        <p>연결된 무방향 그래프의 모든 정점을 사이클 없이 연결하면서 간선 가중치 합을 최소화</p>
+        <p id="mst-intro"></p>
+      </div>
+      <form id="mst-form" novalidate>
+        <div class="array-controls path-settings" role="group" aria-label="그래프 설정">
+          <label id="mst-source-label" hidden>시작 정점 <select id="mst-source"></select></label>
+          <div id="mst-weights" class="path-weights" role="group" aria-label="간선 가중치"></div>
+          <small id="mst-hint">간선 가중치 · 0~999 사이의 정수</small>
+        </div>
+        <p id="mst-error" class="tree-error" role="alert" hidden></p>
+        <div class="array-visual">
+          <div class="visual-heading">
+            <span>가중치 그래프 · 최소 신장 트리</span>
+            <button type="submit" class="reset-button" id="mst-start">시작</button>
+          </div>
+          <div class="path-layout">
+            <svg id="mst-graph" viewBox="0 0 440 224" role="img" aria-label="정점 A부터 E까지의 가중치 무방향 그래프"></svg>
+            <div class="path-table-scroll" role="region" aria-labelledby="mst-table-title" tabindex="0">
+              <table class="path-table">
+                <caption id="mst-table-title"></caption>
+                <thead><tr><th scope="col">간선</th><th scope="col">가중치</th><th scope="col">상태</th></tr></thead>
+                <tbody id="mst-rows"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="array-meta path-meta">
+            <span>보라색 검사 중 · 초록색 채택 · 점선 건너뜀</span>
+            <strong id="mst-cost"></strong>
+          </div>
+          <div class="path-result">
+            <p id="mst-groups"></p>
+            <strong id="mst-result" hidden></strong>
+          </div>
+        </div>
+      </form>
+      <div id="mst-feedback" class="array-feedback" aria-live="polite" aria-atomic="true" hidden>
+        <code id="mst-code"></code><p id="mst-description"></p>
+      </div>
+      <div id="mst-controls" class="step-controls" hidden>
+        <button type="button" id="mst-prev" aria-label="이전 단계">←</button>
+        <div class="step-playback">
+          <div class="step-caption">
+            <span id="mst-step"></span>
+            <label class="step-mode"><span id="mst-mode">자동 진행</span><input id="mst-auto" type="checkbox" checked aria-label="자동 진행"></label>
+          </div>
+          <div class="step-progress" aria-hidden="true"><span id="mst-progress" class="step-progress-fill"></span></div>
+        </div>
+        <button type="button" id="mst-next" aria-label="다음 단계">→</button>
+      </div>
+      <aside class="complexity-note">
+        <strong id="mst-complexity"></strong>
+        <p id="mst-complexity-detail"></p>
+        <p>가중치가 같으면 간선의 정점 이름 순으로 선택 · 같은 최소 비용을 갖는 트리가 여러 개일 수 있음</p>
+      </aside>
     </section>
     <a class="back-link" href="algorithms.html">← 알고리즘 목록</a>
   </main>

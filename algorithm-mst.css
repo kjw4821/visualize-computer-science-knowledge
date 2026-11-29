@@ -1,0 +1,19 @@
+.path-table caption {
+  padding: .55rem .4rem;
+  font-weight: 700;
+}
+
+#mst-graph .is-skipped line {
+  stroke: #7953a5;
+  stroke-dasharray: 6 5;
+  stroke-width: 3;
+}
+
+#mst-groups { margin: 0; }
+#mst-result { display: block; margin-top: .45rem; color: #26714a; }
+#mst-feedback code, #mst-feedback p { font-weight: 700; }
+#mst-progress.running { animation-duration: 1s; }
+
+@media (prefers-reduced-motion: reduce) {
+  #mst-progress.running { animation: none; }
+}
