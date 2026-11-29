@@ -3,10 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="알고리즘 · 계산 복잡도 이론 수업 틀">
+  <meta name="description" content="그래프에서 답을 찾고 후보를 검증하며 P와 NP를 비교하는 실습">
   <title>계산 복잡도 이론 · CS Knowledge</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="algorithm-complexity.css">
   <script src="algorithm-lesson.js" defer></script>
+  <script src="step-player.js" defer></script>
+  <script src="dp-playback.js" defer></script>
+  <script src="complexity-model.js" defer></script>
+  <script src="algorithm-complexity.js" defer></script>
+  <script src="clique-reduction-model.js" defer></script>
+  <script src="algorithm-np-complete.js" defer></script>
+  <script src="tsp-model.js" defer></script>
+  <script src="algorithm-np-hard.js" defer></script>
 </head>
 <body>
   <header><a class="brand" href="index.html">CS Knowledge</a></header>
@@ -14,14 +23,183 @@
     <nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">과목 목록</a><span aria-hidden="true">/</span><a href="algorithms.html">알고리즘</a><span aria-hidden="true">/</span><span aria-current="page">계산 복잡도 이론</span></nav>
     <div class="subject-intro"><p class="subject-label">ALGORITHMS / COMPUTATIONAL COMPLEXITY</p><h1>계산 복잡도 이론 <span class="english-title">Computational Complexity</span></h1></div>
     <div class="array-tabs" role="tablist" aria-label="계산 복잡도 이론 학습 주제">
-      <button type="button" id="tab-0" role="tab" aria-selected="true" aria-controls="lesson-panel" tabindex="0">P</button>
-      <button type="button" id="tab-1" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">NP</button>
-      <button type="button" id="tab-2" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">P와 NP의 관계</button>
-      <button type="button" id="tab-3" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">NP-완전·NP-난해</button>
+      <button type="button" id="tab-p-np" role="tab" aria-selected="true" aria-controls="lesson-panel" tabindex="0">P와 NP</button>
+      <button type="button" id="tab-complete" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">NP-완전</button>
+      <button type="button" id="tab-hard" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">NP-난해</button>
     </div>
-    <section id="lesson-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
-      <div class="array-concept"><h2 id="lesson-topic">P</h2></div>
-      <div class="array-visual lesson-placeholder"><span class="preparing">준비 중</span><p>수업 내용을 준비 중입니다.</p></div>
+    <section id="lesson-panel" role="tabpanel" aria-labelledby="tab-p-np" tabindex="0">
+      <div class="array-concept"><h2 id="lesson-topic">P와 NP</h2></div>
+      <div id="pn-lesson">
+        <div class="array-concept pn-concept">
+          <svg class="pn-sets" viewBox="0 0 240 108" role="img" aria-label="P는 NP의 부분집합이며 두 집합의 동일 여부는 미해결">
+            <rect x="12" y="8" width="216" height="92" rx="35"/>
+            <rect x="32" y="27" width="88" height="54" rx="25"/>
+            <text x="76" y="55">P</text><text x="172" y="55">NP</text>
+          </svg>
+          <div>
+            <p><strong>P</strong> · 다항 시간에 답을 구할 수 있는 결정 문제의 집합</p>
+            <p><strong>NP</strong> · ‘예’ 답의 증거를 다항 시간에 검증할 수 있는 결정 문제의 집합</p>
+            <p><strong>P ⊆ NP</strong> · 다항 시간에 답을 구할 수 있으면 증거가 주어졌을 때도 다항 시간에 판정할 수 있음</p>
+            <p><strong>P = NP ?</strong> · 두 집합이 같은지는 미해결</p>
+          </div>
+        </div>
+        <form id="pn-form">
+          <div class="array-controls">
+            <label>실습 <select id="pn-method" aria-describedby="pn-hint">
+              <option value="solve">도달 가능성 판정</option>
+              <option value="verify">해밀턴 경로 후보 검증</option>
+            </select></label>
+            <small id="pn-hint"></small>
+          </div>
+          <fieldset id="pn-candidate" class="array-controls" hidden>
+            <legend>후보 방문 순서</legend>
+            <label>1번째 <select><option>A</option><option selected>B</option><option>C</option><option>D</option><option>E</option></select></label>
+            <label>2번째 <select><option selected>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label>
+            <label>3번째 <select><option>A</option><option>B</option><option selected>C</option><option>D</option><option>E</option></select></label>
+            <label>4번째 <select><option>A</option><option>B</option><option>C</option><option selected>D</option><option>E</option></select></label>
+            <label>5번째 <select><option>A</option><option>B</option><option>C</option><option>D</option><option selected>E</option></select></label>
+          </fieldset>
+          <p id="pn-error" role="alert" hidden></p>
+          <div class="array-visual">
+            <div class="visual-heading"><span id="pn-title">BFS로 A에서 E까지 도달 판정</span><button id="pn-start" type="submit" class="reset-button">시작</button></div>
+            <svg id="pn-graph" class="pn-graph" viewBox="0 0 340 166" role="img" aria-label="무방향 그래프. 간선 A–B, A–C, B–D, C–D, D–E">
+              <line data-edge="AB" x1="38" y1="83" x2="114" y2="37"/>
+              <line data-edge="AC" x1="38" y1="83" x2="114" y2="129"/>
+              <line data-edge="BD" x1="114" y1="37" x2="208" y2="83"/>
+              <line data-edge="CD" x1="114" y1="129" x2="208" y2="83"/>
+              <line data-edge="DE" x1="208" y1="83" x2="302" y2="83"/>
+              <g data-vertex="A" transform="translate(38 83)"><circle r="19"/><text>A</text></g>
+              <g data-vertex="B" transform="translate(114 37)"><circle r="19"/><text>B</text></g>
+              <g data-vertex="C" transform="translate(114 129)"><circle r="19"/><text>C</text></g>
+              <g data-vertex="D" transform="translate(208 83)"><circle r="19"/><text>D</text></g>
+              <g data-vertex="E" transform="translate(302 83)"><circle r="19"/><text>E</text></g>
+            </svg>
+            <div class="array-meta"><span>진한 보라색 현재 검사 · 초록색 발견한 정점 또는 확인된 경로</span></div>
+          </div>
+        </form>
+        <div id="pn-feedback" class="array-feedback" aria-live="polite" aria-atomic="true" hidden>
+          <strong><code id="pn-code"></code></strong><p><strong id="pn-description"></strong></p>
+        </div>
+        <div id="pn-controls" class="step-controls" hidden>
+          <button type="button" id="pn-prev" aria-label="이전 단계">←</button>
+          <div class="step-playback">
+            <div class="step-caption"><span id="pn-step"></span><label class="step-mode"><span id="pn-mode">자동 진행</span><input id="pn-auto" type="checkbox" checked aria-label="자동 진행"></label></div>
+            <div id="pn-progress" class="step-progress" aria-hidden="true"></div>
+          </div>
+          <button type="button" id="pn-next" aria-label="다음 단계">→</button>
+        </div>
+        <aside class="complexity-note">
+          <strong>도달 가능성은 P · 해밀턴 경로 결정 문제는 NP에 포함</strong>
+          <p>BFS는 인접 리스트 기준으로 정점과 간선을 검사하므로 O(V + E)</p>
+          <p>해밀턴 경로는 모든 정점을 한 번씩 방문하는 경로 · 정점 방문 여부를 집합으로 기록하고 인접 행렬에서 간선을 조회하면 주어진 후보를 O(V)에 검증(그래프 표현 준비 비용 제외)</p>
+          <p>후보 검증 실패는 해당 방문 순서의 실패를 뜻함 · 다른 순서에 유효한 경로가 있을 수 있음</p>
+        </aside>
+      </div>
+      <div id="clique-lesson" hidden>
+        <div class="array-concept">
+          <p><strong>NP-완전</strong> · NP에 속하고 모든 NP 문제가 다항 시간에 환원될 수 있는 결정 문제</p>
+          <p><strong>3-SAT</strong> · 리터럴 세 개를 OR로 묶은 절을 모두 참으로 만드는 변수 배정이 있는가?</p>
+          <p><strong>CLIQUE</strong> · 그래프에서 서로 모두 연결된 정점 k개를 고를 수 있는가?</p>
+        </div>
+        <form id="clique-form">
+          <p id="clique-error" hidden></p>
+          <div class="array-visual">
+            <div class="visual-heading">
+              <span>3-SAT → CLIQUE</span>
+              <button type="submit" class="reset-button" id="clique-start">시작</button>
+            </div>
+            <div class="clique-layout">
+              <div>
+                <strong>3-SAT 입력</strong>
+                <ol id="clique-formula"></ol>
+                <p>세 절을 모두 참으로 만들어야 함</p>
+              </div>
+              <div>
+                <strong>CLIQUE 입력</strong>
+                <svg id="clique-graph" viewBox="0 0 480 224" role="img" aria-label="절 1, 절 2, 절 3으로 묶은 환원 그래프"></svg>
+                <p id="clique-metrics"></p>
+              </div>
+            </div>
+            <div class="array-meta"><span>보라색 현재 비교·추가 · 초록색 후보에 포함된 간선 · 붉은 점선 연결할 수 없는 쌍</span></div>
+          </div>
+        </form>
+        <div id="clique-feedback" class="array-feedback" aria-live="polite" aria-atomic="true" hidden>
+          <strong><code id="clique-code"></code></strong><p><strong id="clique-description"></strong></p>
+        </div>
+        <div id="clique-controls" class="step-controls" hidden>
+          <button type="button" id="clique-prev" aria-label="이전 단계">←</button>
+          <div class="step-playback">
+            <div class="step-caption"><span id="clique-step"></span><label class="step-mode"><span id="clique-mode">자동 진행</span><input id="clique-auto" type="checkbox" checked aria-label="자동 진행"></label></div>
+            <div id="clique-progress" class="step-progress" aria-hidden="true"></div>
+          </div>
+          <button type="button" id="clique-next" aria-label="다음 단계">→</button>
+        </div>
+        <fieldset id="clique-choices" class="array-controls" hidden>
+          <legend>클릭 후보 검증</legend>
+          <p id="clique-result" aria-live="polite"></p>
+        </fieldset>
+        <aside class="complexity-note">
+          <strong>3-SAT 식을 만족할 수 있을 때 그리고 그때에만 크기 k인 클릭이 존재</strong>
+          <p>만족 배정이 있으면 각 절에서 참인 리터럴을 하나씩 골라 클릭을 구성</p>
+          <p>크기 k인 클릭이 있으면 각 절에서 하나씩 골랐고 서로 모순되지 않으므로, 고른 리터럴을 모두 참으로 배정 가능</p>
+          <p>절이 m개면 정점 3m개를 만들고 각 정점 쌍을 비교해 O(m²)에 변환 · CLIQUE는 후보의 모든 정점 쌍을 검사해 다항 시간에 검증</p>
+          <p>3-SAT는 알려진 NP-완전 문제 · 이 환원으로 CLIQUE의 NP-난해성을 보이고, 후보 검증으로 CLIQUE가 NP에 속함을 확인</p>
+        </aside>
+      </div>
+      <div id="tsp-lesson" hidden>
+        <div class="array-concept">
+          <p><strong>NP-난해</strong> · 모든 NP 문제를 다항 시간에 환원할 수 있는 문제</p>
+          <p><strong>외판원 문제</strong> · 각 도시를 한 번씩 방문하고 출발 도시로 돌아오는 순회를 비교</p>
+          <p><strong>결정</strong> · 총거리가 K 이하인 순회가 있는가? <strong>최적화</strong> · 총거리가 가장 짧은 순회는 무엇인가?</p>
+        </div>
+        <div class="array-controls" role="group" aria-label="거리 한도">
+          <label>거리 한도 K <input id="tsp-limit" type="number" min="0" step="1" value="19" required aria-describedby="tsp-limit-error"></label>
+          <small id="tsp-limit-error" role="alert" hidden>0 이상의 정수를 입력</small>
+        </div>
+        <fieldset id="tsp-order" class="array-controls">
+          <legend>후보 방문 순서 · A에서 출발해 A로 복귀</legend>
+          <small>이미 지정된 도시를 고르면 두 도시의 위치를 교환</small>
+        </fieldset>
+        <form id="tsp-form">
+          <p id="tsp-error" hidden></p>
+          <div class="array-visual">
+            <div class="visual-heading">
+              <span>도시 5개의 순회 비교</span>
+              <button type="submit" class="reset-button" id="tsp-start">시작</button>
+            </div>
+            <div class="tsp-layout">
+              <svg id="tsp-graph" viewBox="0 0 340 233" role="img" aria-label="다섯 도시를 잇는 완전 그래프 · 구간 거리는 거리 표에 표시"></svg>
+              <div class="tsp-table-scroll" tabindex="0" role="region" aria-label="도시 간 거리 표">
+                <table id="tsp-matrix"><caption>도시 간 거리</caption><thead></thead><tbody></tbody></table>
+              </div>
+            </div>
+            <p><strong id="tsp-shown"></strong> · <span id="tsp-sum"></span></p>
+            <p id="tsp-best"></p>
+            <div class="tsp-outcomes" aria-live="polite">
+              <p id="tsp-candidate"></p>
+              <p id="tsp-candidate-result"></p>
+              <p><strong id="tsp-decision"></strong></p>
+            </div>
+          </div>
+        </form>
+        <div id="tsp-feedback" class="array-feedback" aria-live="polite" aria-atomic="true" hidden>
+          <strong><code id="tsp-code"></code></strong><p><strong id="tsp-description"></strong></p>
+        </div>
+        <div id="tsp-controls" class="step-controls" hidden>
+          <button type="button" id="tsp-prev" aria-label="이전 단계">←</button>
+          <div class="step-playback">
+            <div class="step-caption"><span id="tsp-step"></span><label class="step-mode"><span id="tsp-mode">자동 진행</span><input id="tsp-auto" type="checkbox" checked aria-label="자동 진행"></label></div>
+            <div id="tsp-progress" class="step-progress" aria-hidden="true"></div>
+          </div>
+          <button type="button" id="tsp-next" aria-label="다음 단계">→</button>
+        </div>
+        <aside class="complexity-note">
+          <strong>최적화 문제의 답으로 결정 문제의 답을 구할 수 있음</strong>
+          <p>최소 총거리가 K 이하면 ‘예’, K보다 크면 ‘아니오’ · 선택한 후보가 K를 초과해도 다른 순회가 한도를 만족할 수 있음</p>
+          <p>외판원 결정 문제는 NP-완전 · 최단 순회를 구할 수 있으면 결정 문제도 풀 수 있으므로 외판원 최적화 문제는 NP-난해</p>
+          <p>실습은 출발점을 A로 고정하고 거리가 양방향으로 같은 역순 순회를 하나로 세어 4! ÷ 2 = 12개를 비교 · 도시 n개에서 이 방식의 시간은 O(n!)</p>
+        </aside>
+      </div>
     </section>
     <a class="back-link" href="algorithms.html">← 알고리즘 목록</a>
   </main>
