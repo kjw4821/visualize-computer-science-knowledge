@@ -1,0 +1,105 @@
+.dp-scroll {
+  overflow-x: auto;
+}
+
+.dp-cells {
+  display: flex;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+}
+
+.dp-cell {
+  display: grid;
+  flex: 0 0 3.5rem;
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.dp-cell strong {
+  padding: 0.45rem 0;
+  border: 2px solid #ded5ef;
+  border-radius: 0.5rem;
+  background: #faf7ff;
+  color: #33244b;
+  transition: background-color 350ms, color 350ms, border-color 350ms;
+}
+
+.dp-cell.reference strong { background: #e9ddfa; border-color: #a97ad8; }
+.dp-cell.current strong { background: #5c328e; border-color: #5c328e; color: white; }
+.dp-cell.result strong { background: #e1f5e8; border-color: #23834b; color: #14532d; }
+
+#dp-stack { min-height: 1.6em; overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dp-cell strong { transition: none; }
+}
+
+.knapsack-items { gap: 0.75rem; }
+.knapsack-items fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  margin: 0;
+  border: 1px solid #ded5ef;
+  border-radius: 0.5rem;
+}
+
+.dp-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0.25rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.dp-table th, .dp-table td {
+  padding: 0.4rem;
+  min-width: 2rem;
+  border-radius: 0.35rem;
+  white-space: nowrap;
+}
+
+.dp-table th { background: #f0e9f9; }
+.dp-table td { background: #faf7ff; transition: background-color 350ms, color 350ms; }
+.dp-table td.reference { background: #e9ddfa; box-shadow: inset 0 0 0 2px #a97ad8; }
+.dp-table td.chosen-path { background: #e1f5e8; color: #14532d; }
+.dp-table td.current { background: #5c328e; color: white; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dp-table td { transition: none; }
+}
+
+.dp-table th.letter-current { background: #e1cef8; box-shadow: inset 0 0 0 2px #7946ad; }
+.dp-table th { white-space: pre; }
+
+.lcs-sequence {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+}
+
+.lcs-sequence-blocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lcs-sequence-blocks li {
+  display: grid;
+  min-width: 2rem;
+  min-height: 2rem;
+  place-items: center;
+  border: 1px solid #a97ad8;
+  border-radius: 0.35rem;
+  background: #e9ddfa;
+  color: #33244b;
+  white-space: pre;
+}
