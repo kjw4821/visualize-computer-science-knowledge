@@ -29,9 +29,9 @@ HTML, CSS, JavaScript로 만든 정적 웹사이트입니다. 저장소를 내�
 | 파일 | 역할 |
 | --- | --- |
 | `index.html` | 과목 선택 화면 |
-| `data-structures.html`, `algorithms.html` | 과목별 단원 목록과 권장 학습 순서 |
+| `subjects/data-structures/data-structures.html`, `subjects/algorithms/algorithms.html` | 과목별 단원 목록과 권장 학습 순서 |
 | `*-model.js` | 연산 수행과 단계별 상태 생성 |
-| `step-player.js` | 단계별 재생 타이머 관리 |
-| `style.css` | 수업 화면과 시각화의 공통 스타일 |
+| `shared/step-player.js` | 단계별 재생 타이머 관리 |
+| `shared/style.css` | 수업 화면과 시각화의 공통 스타일 |
 
 개발용 테스트는 저장소 루트에서 `node --test`로 실행합니다. 단원별 구현 현황과 화면·재생 규칙은 [AGENTS.md](AGENTS.md)에서 확인할 수 있습니다.

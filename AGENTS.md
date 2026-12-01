@@ -15,7 +15,7 @@
 - **단원 목록** — 과목 소개와 권장 학습 순서를 제시하고 주제별로 그룹 제목·설명·단원 수를 표시한다. 카드에는 상단 대표 도식, 한글·영문 이름, 학습 범위를 담고 카드 전체를 수업에 연결한다. 준비 중 표시는 미구현 단원에 사용한다.
 - **대표 도식** — 연보라색 정적 SVG로 단원의 특징을 표현한다. 분석 기초에는 빅O, 계산 복잡도에는 P ⊆ NP와 P = NP ?를 표시한다. 그룹 순서 번호는 별도로 유지한다.
 - **수업 화면** — 상단 경로와 단원 제목 아래에 세부 학습 탭을 둔다. 탭은 클릭·좌우 방향키·Home·End 이동, 선택 상태·포커스·패널 연결을 지원한다.
-- **실습 배치** — 개념 설명 → 입력 설정 → 시각화 카드 → 현재 코드와 설명 → 재생 조작 순서로 배치한다. 입력은 `style.css`의 `.array-controls`와 레이블 스타일을 사용한다. 카드의 `.visual-heading` 왼쪽에 제목, 오른쪽에 `.reset-button`을 둔다.
+- **실습 배치** — 개념 설명 → 입력 설정 → 시각화 카드 → 현재 코드와 설명 → 재생 조작 순서로 배치한다. 입력은 `shared/style.css`의 `.array-controls`와 레이블 스타일을 사용한다. 카드의 `.visual-heading` 왼쪽에 제목, 오른쪽에 `.reset-button`을 둔다.
 - **단계 설명** — 현재 연산과 결과를 ‘반환 배열에 2 추가’처럼 짧게 쓴다. 화면 설명은 간결한 서술이나 명사형으로 쓰고 끝의 마침표는 생략한다. 시각화 아래 현재 코드와 설명은 모두 굵게 표시한다.
 - **강조와 접근성** — 데이터, 위치·참조, 변경 대상을 구별한다. 그래프 알고리즘은 BFS·DFS처럼 현재 정점은 진한 보라색, 방문·확정 정점은 초록색을 쓴다. 입력에는 레이블을 연결하고 현재 동작과 오류를 보조 기술에 전달한다.
 - **좁은 화면** — 거리 표나 행렬은 그래프 아래로 옮긴다. 넓은 탭·시각화는 해당 영역 안에서 가로 스크롤하고, 카드 제목과 대표 도식은 화면 안에 표시한다.
@@ -38,22 +38,22 @@
 
 ## 구현 구조와 단원 현황
 
-`style.css`는 공통 화면 스타일, `step-player.js`의 `StepPlayer`는 타이머와 취소된 콜백을 관리한다. 생성자 기본값은 2초이므로 새 기본 실습은 `new StepPlayer(1000)`으로 간격을 명시한다. 자료구조별 `*-model.js`는 연산과 단계 상태, 화면 스크립트는 렌더링과 조작을 담당한다. 힙·해시 테이블은 `lesson-player.js`의 `mountLesson`을 재사용하고, 자료구조 그래프는 `graph.js`에서 재생을 관리한다. 알고리즘 수업의 공통 탭 처리는 `algorithm-lesson.js`를 참고한다.
+`shared/style.css`는 공통 화면 스타일, `shared/step-player.js`의 `StepPlayer`는 타이머와 취소된 콜백을 관리한다. 생성자 기본값은 2초이므로 새 기본 실습은 `new StepPlayer(1000)`으로 간격을 명시한다. 자료구조별 `*-model.js`는 연산과 단계 상태, 화면 스크립트는 렌더링과 조작을 담당한다. 힙·해시 테이블은 `shared/lesson-player.js`의 `mountLesson`을 재사용하고, 자료구조 그래프는 `subjects/data-structures/graph/graph.js`에서 재생을 관리한다. 알고리즘 수업의 공통 탭 처리는 `shared/algorithm-lesson.js`를 참고한다.
 
 ### 자료구조
 
-`data-structures.html`에서 아래 수업으로 이동한다. 모든 화면에 우측 상단 통합 버튼이 있다.
+`subjects/data-structures/data-structures.html`에서 아래 수업으로 이동한다. 모든 화면에 우측 상단 통합 버튼이 있다.
 
 | 단원 | 수업 파일 | 자동 간격 | 자동·수동 전환 |
 | --- | --- | --- | --- |
-| 배열 | `array.html` | 1차원 1초 · 2차원 0.5초 · 3차원 0.3초 | 없음 |
-| 연결 리스트 | `linked-list.html` | 1초 | 없음 |
-| 스택 | `stack.html` | 1초 | 없음 |
-| 큐 | `queue.html` | 1초 | 없음 |
-| 트리 | `tree.html` | 1초 | 제공 |
-| 힙 | `heap.html` | 1초 | 제공 |
-| 그래프 | `graph.html` | 2초 | 제공 |
-| 해시 테이블 | `hash-table.html` | 2초 | 제공 |
+| 배열 | `subjects/data-structures/array/array.html` | 1차원 1초 · 2차원 0.5초 · 3차원 0.3초 | 없음 |
+| 연결 리스트 | `subjects/data-structures/linked-list/linked-list.html` | 1초 | 없음 |
+| 스택 | `subjects/data-structures/stack/stack.html` | 1초 | 없음 |
+| 큐 | `subjects/data-structures/queue/queue.html` | 1초 | 없음 |
+| 트리 | `subjects/data-structures/tree/tree.html` | 1초 | 제공 |
+| 힙 | `subjects/data-structures/heap/heap.html` | 1초 | 제공 |
+| 그래프 | `subjects/data-structures/graph/graph.html` | 2초 | 제공 |
+| 해시 테이블 | `subjects/data-structures/hash-table/hash-table.html` | 2초 | 제공 |
 
 #### 배열
 
@@ -92,7 +92,7 @@
 
 ### 알고리즘
 
-`algorithms.html`의 단원 순서다. 1~7단원은 단계별 실습, 8단원은 개념과 예시 중심으로 구성한다.
+`subjects/algorithms/algorithms.html`의 단원 순서다. 1~7단원은 단계별 실습, 8단원은 개념과 예시 중심으로 구성한다.
 
 | 단원 | 학습 범위 | 현재 제공하는 수업 |
 | --- | --- | --- |
@@ -145,7 +145,7 @@
 - 플로이드–워셜은 행을 출발 정점, 열을 도착 정점으로 표시 · 대각선은 0, 직접 연결은 간선 가중치, 나머지는 ∞로 초기화 · 경유 정점마다 검사 시작·실제 갱신·검사 완료를 표시하고, 정점 5개 기준 총 125회 검사와 누적 갱신 수 표시
 - 완료 후 다익스트라는 도착 정점, 플로이드–워셜은 출발·도착 정점을 선택 · 그래프에 최단 경로와 총비용 표시 · 도달 불가는 ∞로 표시 · 기본 A→E 경로는 A→B→C→D→E, 총비용 8
 - 플로이드–워셜은 참조 칸을 연보라색, 갱신 칸을 진한 보라색으로 표시한다. 이중 테두리는 실행 중 경유 정점, 완료 후 선택된 출발·도착 정점을 가리킨다.
-- 완료 결과는 탭별로 복원한다. 공유 가중치를 바꾸면 두 결과를 모두 초기화한다. `shortest-path-model.js`는 이전 정점 또는 다음 정점 행렬로 경로를 복원하고 `algorithm-shortest-path.js`는 그래프·표를 갱신한다.
+- 완료 결과는 탭별로 복원한다. 공유 가중치를 바꾸면 두 결과를 모두 초기화한다. `subjects/algorithms/shortest-path/shortest-path-model.js`는 이전 정점 또는 다음 정점 행렬로 경로를 복원하고 `subjects/algorithms/shortest-path/algorithm-shortest-path.js`는 그래프·표를 갱신한다.
 
 #### 최소 신장 트리
 
@@ -164,7 +164,7 @@
 
 #### 계산 복잡도 이론
 
-`algorithm-complexity.html`의 세 탭은 `algorithm-lesson.js`의 탭 전환과 `dp-playback.js`의 1초 자동 재생·수동 단계 이동을 사용한다. 탭을 떠날 때 미완료 재생은 취소하고 완료 결과는 유지한다.
+`subjects/algorithms/complexity/algorithm-complexity.html`의 세 탭은 `shared/algorithm-lesson.js`의 탭 전환과 `shared/dp-playback.js`의 1초 자동 재생·수동 단계 이동을 사용한다. 탭을 떠날 때 미완료 재생은 취소하고 완료 결과는 유지한다.
 
 | 탭 | 구현 동작 |
 | --- | --- |

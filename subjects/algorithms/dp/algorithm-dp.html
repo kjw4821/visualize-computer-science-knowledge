@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="알고리즘 · 동적 계획법(DP) 피보나치·0/1 배낭·최장 공통 부분 수열 실습">
+  <title>동적 계획법(DP) · CS Knowledge</title>
+  <link rel="stylesheet" href="../../../shared/style.css">
+  <link rel="stylesheet" href="algorithm-dp.css">
+  <script src="../../../shared/algorithm-lesson.js" defer></script>
+  <script src="../../../shared/step-player.js" defer></script>
+  <script src="fibonacci-model.js" defer></script>
+  <script src="knapsack-model.js" defer></script>
+  <script src="lcs-model.js" defer></script>
+  <script src="../../../shared/dp-playback.js" defer></script>
+  <script src="algorithm-dp.js" defer></script>
+  <script src="algorithm-knapsack.js" defer></script>
+  <script src="algorithm-lcs.js" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="../../../index.html">CS Knowledge</a></header>
+  <main class="structures-page array-page algorithm-lesson-page">
+    <nav class="breadcrumb" aria-label="현재 위치"><a href="../../../index.html">과목 목록</a><span aria-hidden="true">/</span><a href="../algorithms.html">알고리즘</a><span aria-hidden="true">/</span><span aria-current="page">동적 계획법(DP)</span></nav>
+    <div class="subject-intro"><p class="subject-label">ALGORITHMS / DYNAMIC PROGRAMMING</p><h1>동적 계획법(DP) <span class="english-title">Dynamic Programming</span></h1></div>
+    <div class="array-tabs" role="tablist" aria-label="동적 계획법(DP) 학습 주제">
+      <button type="button" id="tab-fibonacci" role="tab" aria-selected="true" aria-controls="lesson-panel" tabindex="0">피보나치</button>
+      <button type="button" id="tab-2" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">0/1 배낭</button>
+      <button type="button" id="tab-3" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">최장 공통 부분 수열(LCS)</button>
+    </div>
+    <section id="lesson-panel" role="tabpanel" aria-labelledby="tab-fibonacci" tabindex="0">
+      <div class="array-concept">
+        <h2 id="lesson-topic">피보나치</h2>
+      </div>
+      <div id="dp-lesson">
+        <div class="array-concept">
+          <p>F(0) = 0, F(1) = 1 · 이후 두 항을 더해 다음 항을 계산</p>
+          <p>한 번 구한 항을 저장해 이후 계산에서 재사용</p>
+        </div>
+        <form id="dp-form" novalidate>
+          <div class="array-controls" role="group" aria-label="피보나치 설정">
+            <label>항 번호 n <input id="dp-n" type="number" min="0" max="10" step="1" value="5" required aria-describedby="dp-hint"></label>
+            <label>계산 방식 <select id="dp-method"><option value="memo">메모이제이션</option><option value="table">타뷸레이션</option></select></label>
+            <small id="dp-hint">n은 0~10 사이의 정수</small>
+          </div>
+          <p id="dp-error" class="tree-error" role="alert" hidden>n에 0~10 사이의 정수를 입력</p>
+          <div class="array-visual">
+            <div class="visual-heading">
+              <span id="dp-title">피보나치 캐시</span>
+              <button type="submit" class="reset-button" id="dp-start">시작</button>
+            </div>
+            <div class="dp-scroll" role="region" aria-labelledby="dp-title" tabindex="0"><ol id="dp-cells" class="dp-cells"></ol></div>
+            <p id="dp-stack"></p>
+            <div class="array-meta">
+              <span>연보라색 참조 · 진한 보라색 현재 항 · 초록색 결과</span>
+              <strong id="dp-metrics"></strong>
+            </div>
+          </div>
+        </form>
+        <div id="dp-feedback" class="array-feedback" aria-live="polite" aria-atomic="true" hidden>
+          <strong><code id="dp-code"></code></strong><p><strong id="dp-description"></strong></p>
+        </div>
+        <div id="dp-controls" class="step-controls" hidden>
+          <button type="button" id="dp-prev" aria-label="이전 단계">←</button>
+          <div class="step-playback">
+            <div class="step-caption">
+              <span id="dp-step"></span>
+              <label class="step-mode"><span id="dp-mode">자동 진행</span><input id="dp-auto" type="checkbox" checked aria-label="자동 진행"></label>
+            </div>
+            <div id="dp-progress" class="step-progress" aria-hidden="true"></div>
+          </div>
+          <button type="button" id="dp-next" aria-label="다음 단계">→</button>
+        </div>
+        <aside class="complexity-note">
+          <strong>시간 O(n) · 보조 공간 O(n)</strong>
+          <p id="dp-detail"></p>
+        </aside>
+      </div>
+      <div id="knapsack-lesson" hidden>
+        <div class="array-concept">
+          <p>각 물건을 최대 한 번 선택해 배낭의 용량 안에서 총 가치를 최대화</p>
+          <p>dp[i][w]는 앞의 i개 물건과 용량 w로 얻을 수 있는 최대 가치</p>
+        </div>
+        <form id="knapsack-form" novalidate>
+          <div class="array-controls knapsack-settings" role="group" aria-label="배낭 설정">
+            <label>용량 <input id="knapsack-capacity" type="number" min="0" max="10" step="1" value="5" required></label>
+            <label>물건 수 <select id="knapsack-count"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+            <small>용량 0~10 · 무게 1~10 · 가치 0~99 정수</small>
+          </div>
+          <div class="array-controls knapsack-items" id="knapsack-items">
+            <fieldset><legend>물건 1</legend>
+              <label>무게 <input type="number" min="1" max="10" step="1" value="2" required></label>
+              <label>가치 <input type="number" min="0" max="99" step="1" value="3" required></label>
+            </fieldset>
+            <fieldset><legend>물건 2</legend>
+              <label>무게 <input type="number" min="1" max="10" step="1" value="3" required></label>
+              <label>가치 <input type="number" min="0" max="99" step="1" value="4" required></label>
+            </fieldset>
+            <fieldset><legend>물건 3</legend>
+              <label>무게 <input type="number" min="1" max="10" step="1" value="4" required></label>
+              <label>가치 <input type="number" min="0" max="99" step="1" value="6" required></label>
+            </fieldset>
+            <fieldset hidden><legend>물건 4</legend>
+              <label>무게 <input type="number" min="1" max="10" step="1" value="1" required></label>
+              <label>가치 <input type="number" min="0" max="99" step="1" value="2" required></label>
+            </fieldset>
+          </div>
+          <p id="knapsack-error" class="tree-error" role="alert" hidden>용량·무게·가치에 범위 안의 정수를 입력</p>
+          <div class="array-visual">
+            <div class="visual-heading">
+              <span id="knapsack-title">0/1 배낭 DP 표</span>
+              <button type="submit" class="reset-button" id="knapsack-start">시작</button>
+            </div>
+            <div class="dp-scroll" role="region" aria-labelledby="knapsack-title" tabindex="0">
+              <table id="knapsack-table" class="dp-table" aria-labelledby="knapsack-title"><thead></thead><tbody></tbody></table>
+            </div>
+            <div class="array-meta"><span>연보라색 참조 · 진한 보라색 현재 칸 · 초록색 역추적 경로</span></div>
+            <p id="knapsack-candidates" hidden></p>
+            <p id="knapsack-selection" hidden></p>
+            <strong id="knapsack-result" hidden></strong>
+          </div>
+        </form>
+        <div id="knapsack-feedback" class="array-feedback" aria-live="polite" aria-atomic="true" hidden>
+          <strong><code id="knapsack-code"></code></strong><p><strong id="knapsack-description"></strong></p>
+        </div>
+        <div id="knapsack-controls" class="step-controls" hidden>
+          <button type="button" id="knapsack-prev" aria-label="이전 단계">←</button>
+          <div class="step-playback">
+            <div class="step-caption">
+              <span id="knapsack-step"></span>
+              <label class="step-mode"><span id="knapsack-mode">자동 진행</span><input id="knapsack-auto" type="checkbox" checked aria-label="자동 진행"></label>
+            </div>
+            <div id="knapsack-progress" class="step-progress" aria-hidden="true"></div>
+          </div>
+          <button type="button" id="knapsack-next" aria-label="다음 단계">→</button>
+        </div>
+        <aside class="complexity-note">
+          <strong>시간·보조 공간 O(nW) · 물건 n개, 양의 용량 W</strong>
+          <p>이전 행을 참조해 각 물건을 한 번씩 사용 · 가치가 같으면 해당 물건을 건너뜀</p>
+        </aside>
+      </div>
+      <div id="lcs-lesson" hidden>
+        <div class="array-concept">
+          <p>두 문자열에서 상대적인 순서를 유지하며 고를 수 있는 가장 긴 공통 부분 수열</p>
+          <p>dp[i][j]는 첫째 문자열의 앞 i글자와 둘째 문자열의 앞 j글자의 공통 부분 수열 최대 길이</p>
+        </div>
+        <form id="lcs-form" novalidate>
+          <div class="array-controls" role="group" aria-label="문자열 설정">
+            <label>첫째 문자열 <input id="lcs-first" type="text" value="ABCBDAB" autocomplete="off" spellcheck="false" aria-describedby="lcs-hint"></label>
+            <label>둘째 문자열 <input id="lcs-second" type="text" value="BDCABA" autocomplete="off" spellcheck="false" aria-describedby="lcs-hint"></label>
+            <small id="lcs-hint">각각 최대 8글자 · 빈 문자열 허용 · 대소문자 구분</small>
+          </div>
+          <p id="lcs-error" class="tree-error" role="alert" hidden>각 문자열을 8글자 이내로 입력</p>
+          <div class="array-visual">
+            <div class="visual-heading">
+              <span id="lcs-title">최장 공통 부분 수열 DP 표</span>
+              <button type="submit" class="reset-button" id="lcs-start">시작</button>
+            </div>
+            <div class="dp-scroll" role="region" aria-labelledby="lcs-title" tabindex="0">
+              <table id="lcs-table" class="dp-table" aria-labelledby="lcs-title"><thead></thead><tbody></tbody></table>
+            </div>
+            <div class="array-meta"><span>연보라색 참조 · 진한 보라색 현재 칸 · 초록색 역추적 경로</span></div>
+            <div id="lcs-sequence" class="lcs-sequence" hidden>
+              <strong id="lcs-sequence-label"></strong>
+              <span id="lcs-sequence-empty">빈 수열</span>
+              <ol id="lcs-sequence-blocks" class="lcs-sequence-blocks" aria-labelledby="lcs-sequence-label"></ol>
+            </div>
+            <strong id="lcs-result" hidden></strong>
+          </div>
+        </form>
+        <div id="lcs-feedback" class="array-feedback" aria-live="polite" aria-atomic="true" hidden>
+          <strong><code id="lcs-code"></code></strong><p><strong id="lcs-description"></strong></p>
+        </div>
+        <div id="lcs-controls" class="step-controls" hidden>
+          <button type="button" id="lcs-prev" aria-label="이전 단계">←</button>
+          <div class="step-playback">
+            <div class="step-caption">
+              <span id="lcs-step"></span>
+              <label class="step-mode"><span id="lcs-mode">자동 진행</span><input id="lcs-auto" type="checkbox" checked aria-label="자동 진행"></label>
+            </div>
+            <div id="lcs-progress" class="step-progress" aria-hidden="true"></div>
+          </div>
+          <button type="button" id="lcs-next" aria-label="다음 단계">→</button>
+        </div>
+        <aside class="complexity-note">
+          <strong>시간·보조 공간 O(mn) · 두 문자열 길이 m, n</strong>
+          <p>문자가 같으면 대각선 값에 1 추가 · 다르면 위쪽과 왼쪽 중 큰 값 선택 · 역추적에서 동률이면 위쪽으로 이동</p>
+          <p>복잡도는 길이 표와 역추적 기준 · 실습은 단계별 수열도 저장</p>
+        </aside>
+      </div>
+    </section>
+    <a class="back-link" href="../algorithms.html">← 알고리즘 목록</a>
+  </main>
+</body>
+</html>

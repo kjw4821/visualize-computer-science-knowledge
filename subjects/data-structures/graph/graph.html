@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="그래프의 개념과 동작을 단계별 시각화로 학습">
+  <title>그래프 · CS Knowledge</title>
+  <link rel="stylesheet" href="../../../shared/style.css">
+  <script src="graph-model.js" defer></script>
+  <script src="../../../shared/step-player.js" defer></script>
+  
+  <script src="graph.js" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="../../../index.html">CS Knowledge</a></header>
+  <main class="structures-page array-page graph-page">
+    <nav class="breadcrumb" aria-label="현재 위치"><a href="../../../index.html">과목 목록</a><span aria-hidden="true">/</span><a href="../data-structures.html">자료구조</a><span aria-hidden="true">/</span><span aria-current="page">그래프</span></nav>
+    <div class="subject-intro"><p class="subject-label">DATA STRUCTURES / GRAPH</p><h1>그래프 <span class="english-title">Graph</span></h1><p>정점과 간선으로 데이터 간 연결 관계를 표현</p></div><aside class="tree-basics" aria-label="기본 구성"><div><strong>정점 Vertex</strong><span>관계의 대상이 되는 개체</span></div><div><strong>간선 Edge</strong><span>두 정점 사이의 연결</span></div><div><strong>차수 Degree</strong><span>정점에 연결된 간선의 개수</span></div></aside>
+    <div class="array-tabs" role="tablist" aria-label="그래프 학습 종류">
+      <button id="tab-basics" role="tab" aria-selected="true" aria-controls="lesson-panel" data-mode="basics">정점과 간선, 차수</button>
+      <button id="tab-direction" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1" data-mode="direction">무방향·방향 그래프</button>
+      <button id="tab-weight" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1" data-mode="weight">가중치 그래프</button>
+    </div>
+    <section id="lesson-panel" role="tabpanel" aria-labelledby="tab-basics" tabindex="0">
+      <div class="array-concept"><h2 id="concept-title"></h2><p id="concept-description"></p></div>
+      <div class="array-visual"><div class="visual-heading"><span id="graph-kind">UNDIRECTED GRAPH</span><form id="lesson-form" class="array-controls graph-heading-controls"><label>정점 <select id="graph-node"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></label>
+      <label id="graph-direction-field" hidden>방향 <select id="graph-direction"><option value="undirected">무방향</option><option value="directed">방향</option></select></label><button id="lesson-reset" class="reset-button" type="button">시작</button></form></div>
+      <div class="tree-scroll"><svg id="graph-diagram" role="img" aria-label="그래프의 정점과 간선"></svg></div><div class="array-meta"><span id="lesson-size"></span><span id="lesson-summary"></span></div></div>
+
+
+      <p id="lesson-error" class="tree-error" role="alert"></p>
+      <div class="array-feedback" aria-live="polite" aria-atomic="true"><span class="feedback-label">현재 동작</span><code id="array-code">연산 대기</code><p id="array-message">연산 시작 후 2초 간격 자동 진행 · 좌우 버튼으로 단계 이동 가능</p></div>
+      <div class="step-controls" id="step-controls" hidden>
+        <button id="step-prev" type="button" aria-label="이전 단계">←</button>
+        <div class="step-playback"><div class="step-caption"><span id="step-count"></span><span id="step-status">자동 진행</span><label class="step-auto-toggle">자동 진행 <input id="step-auto" type="checkbox" checked></label></div><div id="step-progress" class="step-progress" role="img" aria-label="다음 단계까지 2초"><span class="step-progress-fill"></span></div></div>
+        <button id="step-next" type="button" aria-label="다음 단계">→</button>
+      </div>
+      <div class="graph-details"><div><h3>선택한 정점</h3><p id="graph-degree"></p><h3>관계의 의미</h3><p id="graph-relation"></p></div><div><h3 id="graph-list-title">인접 정점과 차수</h3><ul id="graph-adjacency"></ul></div></div>
+      <aside class="complexity-note"><strong id="complexity-title"></strong><p id="complexity-description"></p></aside><p class="array-model-note">자기 루프와 중복 간선이 없는 예시 · 정점 A–F<br>가중치는 거리(km)를 의미 · 방향과 가중치는 서로 독립적인 특성</p>
+    </section>
+    <a class="back-link" href="../data-structures.html">← 자료구조 목록</a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="재귀 호출 트리로 배우는 분할 정복">
+  <title>분할 정복 · CS Knowledge</title>
+  <link rel="stylesheet" href="../../../shared/style.css">
+  <link rel="stylesheet" href="algorithm-divide-conquer.css">
+  <script src="../../../shared/algorithm-lesson.js" defer></script>
+  <script src="../../../shared/step-player.js" defer></script>
+  <script src="../sorting/algorithm-sorting.js" defer></script>
+  <script src="algorithm-divide-conquer.js" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="../../../index.html">CS Knowledge</a></header>
+  <main class="structures-page array-page algorithm-lesson-page">
+    <nav class="breadcrumb" aria-label="현재 위치"><a href="../../../index.html">과목 목록</a><span aria-hidden="true">/</span><a href="../algorithms.html">알고리즘</a><span aria-hidden="true">/</span><span aria-current="page">분할 정복</span></nav>
+    <div class="subject-intro"><p class="subject-label">ALGORITHMS / DIVIDE AND CONQUER</p><h1>분할 정복 <span class="english-title">Divide and Conquer</span></h1></div>
+    <div class="array-tabs" role="tablist" aria-label="분할 정복 학습 주제">
+      <button type="button" id="tab-0" role="tab" aria-selected="true" aria-controls="lesson-panel" tabindex="0">분할·해결·결합</button>
+      <button type="button" id="tab-1" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">병합 정렬과 연결</button>
+    </div>
+    <section id="lesson-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
+      <div class="array-concept"><h2 id="lesson-topic">분할·해결·결합</h2></div>
+      <div id="divide-practice">
+        <div class="array-concept"><p id="divide-description">배열을 둘로 나누고, 각 구간에서 구한 최댓값을 부모 호출에서 비교</p></div>
+        <form id="divide-form">
+          <div class="array-controls divide-settings">
+            <label>원소 개수 <input id="divide-input" type="number" min="1" max="8" step="1" value="4" required aria-describedby="divide-input-help"></label>
+            <small id="divide-input-help">1~8개 · 1~99 사이의 무작위 정수 생성</small>
+          </div>
+          <div class="array-visual">
+            <div class="visual-heading">
+              <span id="divide-title">최댓값 탐색 · 재귀 호출 트리</span>
+              <button id="divide-start" class="reset-button" type="submit">시작</button>
+            </div>
+            <div class="divide-tree-scroll" role="region" aria-label="재귀 호출 트리" tabindex="0">
+              <div id="divide-tree"></div>
+            </div>
+            <div class="array-meta">보라색 테두리 현재 호출 · 연보라색 결과 대기 · 초록색 결과 확정</div>
+          </div>
+        </form>
+        <div class="array-feedback"><p id="divide-status" role="status"></p></div>
+        <div id="divide-controls" class="step-controls" hidden>
+          <button id="divide-prev" type="button" aria-label="이전 단계">←</button>
+          <div class="step-playback">
+            <div class="step-caption">
+              <span id="divide-progress"></span>
+              <label class="step-mode"><span id="divide-mode">자동 진행</span><input id="divide-auto" type="checkbox" checked aria-label="자동 진행"></label>
+            </div>
+            <div class="step-progress" aria-hidden="true"><span id="divide-progress-fill" class="step-progress-fill"></span></div>
+          </div>
+          <button id="divide-next" type="button" aria-label="다음 단계">→</button>
+        </div>
+      </div>
+    </section>
+    <a class="back-link" href="../algorithms.html">← 알고리즘 목록</a>
+  </main>
+</body>
+</html>
