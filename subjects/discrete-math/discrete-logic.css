@@ -1,0 +1,91 @@
+.logic-table-wrap {
+  overflow-x: auto;
+}
+
+#logic-table {
+  border-collapse: collapse;
+  margin-inline: auto;
+}
+
+#logic-table th,
+#logic-table td {
+  min-width: 4.5rem;
+  padding: 0.6rem;
+  border: 1px solid #d8c9ef;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#logic-table th {
+  background: #f0e9fc;
+  color: #654384;
+}
+
+#logic-table .logic-true {
+  background: #e2f4bf;
+  color: #284314;
+  font-weight: 700;
+}
+
+#logic-table .logic-false {
+  background: #fbe0e0;
+  color: #752829;
+  font-weight: 700;
+}
+
+#logic-preview {
+  text-align: center;
+  color: #654384;
+  font-weight: 600;
+}
+
+.logic-visual {
+  padding-bottom: 1rem;
+  border-color: #e4d9ee;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fff, #fdfbff);
+  box-shadow: 0 5px 18px #62417f08;
+}
+
+#lesson-topic,
+#logic-lesson h3 {
+  color: #654384;
+}
+
+.logic-examples {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+.logic-examples li {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e8ddf3;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #f3ecfa, #eee5f8);
+  color: #654384;
+}
+
+.logic-examples li > span {
+  color: #685675;
+  font-size: 0.875rem;
+}
+
+#logic-inputs .array-controls label:has(input[type="checkbox"]) {
+  gap: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #654384;
+}
+
+#logic-inputs input[type="checkbox"] {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+  padding: 0;
+}
+

@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>명제와 논리 · CS Knowledge</title>
   <link rel="stylesheet" href="../../shared/style.css">
+  <link rel="stylesheet" href="discrete-logic.css">
   <script src="../../shared/algorithm-lesson.js" defer></script>
+  <script src="discrete-logic.js" defer></script>
 </head>
 <body>
   <header><a class="brand" href="../../index.html">CS Knowledge</a></header>
@@ -13,12 +15,49 @@
     <nav class="breadcrumb" aria-label="현재 위치"><a href="../../index.html">과목 목록</a><span aria-hidden="true">/</span><a href="discrete-math.html">이산수학</a><span aria-hidden="true">/</span><span aria-current="page">명제와 논리</span></nav>
     <div class="subject-intro"><p class="subject-label">DISCRETE MATHEMATICS / PROPOSITIONAL LOGIC</p><h1>명제와 논리 <span class="english-title">Propositional Logic</span></h1></div>
     <div class="array-tabs" role="tablist" aria-label="명제와 논리 학습 주제">
-      <button type="button" id="tab-0" role="tab" aria-selected="true" aria-controls="lesson-panel" tabindex="0">논리 연산</button>
-      <button type="button" id="tab-1" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">진리표</button>
-      <button type="button" id="tab-2" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">논리적 동치</button>
+      <button type="button" id="tab-0" role="tab" aria-selected="true" aria-controls="lesson-panel" tabindex="0">명제와 논리 연산</button>
+      <button type="button" id="tab-1" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">조건명제와 역·이·대우</button>
+      <button type="button" id="tab-2" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">진리표와 논리적 동치</button>
+      <button type="button" id="tab-3" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">추론과 타당성</button>
     </div>
     <section id="lesson-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
-      <div class="array-concept"><h2 id="lesson-topic">논리 연산</h2><p>실습 준비 중</p></div>
+      <div class="array-concept"><h2 id="lesson-topic">명제와 논리 연산</h2><p id="logic-pending" hidden>실습 준비 중</p></div>
+      <div id="logic-lesson">
+        <div class="array-concept">
+          <p>명제는 참 또는 거짓을 판정할 수 있는 문장</p>
+          <h3>문장 예시</h3>
+          <ul class="logic-examples">
+            <li><strong>2 + 3 = 5</strong><span>명제 · 참</span></li>
+            <li><strong>7은 짝수이다</strong><span>명제 · 거짓</span></li>
+            <li><strong>창문을 닫아 주세요</strong><span>명제 아님 · 명령문</span></li>
+            <li><strong>x + 2 = 5 (x 미지정)</strong><span>명제 아님 · x의 값에 따라 진리값이 달라지는 열린 문장</span></li>
+          </ul>
+          <p>¬는 진리값을 뒤집고, ∧는 둘 다 참일 때, ∨는 둘 중 하나 이상이 참일 때 참</p>
+        </div>
+        <div id="logic-inputs">
+          <div class="array-controls">
+            <label for="logic-expression">논리식</label>
+            <select id="logic-expression">
+              <option value="compound">¬p ∨ q</option>
+              <option value="not">¬p</option>
+              <option value="and">p ∧ q</option>
+              <option value="or">p ∨ q</option>
+            </select>
+            <label><input id="logic-p" type="checkbox" aria-label="p의 진리값" checked> <span id="logic-p-label">p = True</span></label>
+            <label><input id="logic-q" type="checkbox" aria-label="q의 진리값"> <span id="logic-q-label">q = False</span></label>
+          </div>
+        </div>
+          <div class="array-visual logic-visual">
+            <div class="visual-heading"><h3>진리값 계산</h3></div>
+            <p id="logic-preview" role="status"></p>
+            <div class="logic-table-wrap">
+              <table id="logic-table" aria-label="선택한 입력 조합의 진리값">
+                <thead><tr id="logic-columns"></tr></thead>
+                <tbody><tr id="logic-values"></tr></tbody>
+              </table>
+            </div>
+          </div>
+      </div>
     </section>
     <a class="back-link" href="discrete-math.html">← 이산수학 단원 목록</a>
   </main>
