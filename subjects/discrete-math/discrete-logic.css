@@ -2,13 +2,13 @@
   overflow-x: auto;
 }
 
-#logic-table {
+:is(#logic-table, .conditional-table, .logic-table) {
   border-collapse: collapse;
   margin-inline: auto;
 }
 
-#logic-table th,
-#logic-table td {
+:is(#logic-table, .conditional-table, .logic-table) th,
+:is(#logic-table, .conditional-table, .logic-table) td {
   min-width: 4.5rem;
   padding: 0.6rem;
   border: 1px solid #d8c9ef;
@@ -16,26 +16,28 @@
   white-space: nowrap;
 }
 
-#logic-table th {
+:is(#logic-table, .conditional-table, .logic-table) th {
   background: #f0e9fc;
   color: #654384;
 }
 
-#logic-table .logic-true {
+:is(#logic-table, .conditional-table, .logic-table) .logic-true {
   background: #e2f4bf;
   color: #284314;
   font-weight: 700;
 }
 
-#logic-table .logic-false {
+:is(#logic-table, .conditional-table, .logic-table) .logic-false {
   background: #fbe0e0;
   color: #752829;
   font-weight: 700;
 }
 
-#logic-preview {
+#logic-preview,
+#logic-conditional-status,
+.logic-result {
   text-align: center;
-  color: #654384;
+  color: #8662a5;
   font-weight: 600;
 }
 
@@ -48,7 +50,9 @@
 }
 
 #lesson-topic,
-#logic-lesson h3 {
+#logic-lesson h3,
+#logic-conditional h3,
+#logic-equivalence h3 {
   color: #654384;
 }
 
@@ -74,14 +78,14 @@
   font-size: 0.875rem;
 }
 
-#logic-inputs .array-controls label:has(input[type="checkbox"]) {
+:is(#logic-inputs .array-controls, #logic-conditional-inputs) label:has(input[type="checkbox"]) {
   gap: 6px;
   font-size: 1rem;
   font-weight: 600;
   color: #654384;
 }
 
-#logic-inputs input[type="checkbox"] {
+:is(#logic-inputs, #logic-conditional-inputs) input[type="checkbox"] {
   flex: none;
   width: 1.05rem;
   height: 1.05rem;
@@ -89,3 +93,56 @@
   padding: 0;
 }
 
+
+.conditional-details {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e8ddf3;
+  border-radius: 12px;
+  background: #f3ecfa;
+  color: #685675;
+}
+
+.conditional-details summary {
+  cursor: pointer;
+  color: #654384;
+  font-weight: 700;
+}
+
+.conditional-details .logic-table-wrap {
+  margin-top: 0.75rem;
+}
+
+.conditional-details .logic-current-row td {
+  box-shadow: inset 0 2px #654384, inset 0 -2px #654384;
+}
+
+.conditional-details .logic-current-row td:first-child {
+  color: #654384;
+  font-weight: 700;
+}
+
+.logic-counterexample td {
+  box-shadow: inset 0 2px #a34950, inset 0 -2px #a34950;
+}
+
+.logic-table td:last-child {
+  color: #654384;
+}
+
+.logic-table .logic-counterexample td:last-child {
+  color: #752829;
+  font-weight: 700;
+}
+
+#logic-equivalence .logic-equivalent :is(th, td):nth-last-child(-n+3):not(:last-child) {
+  border-inline: 3px solid #654384;
+}
+
+#logic-equivalence .logic-equivalent th:nth-last-child(-n+3):not(:last-child) {
+  border-top: 3px solid #654384;
+}
+
+#logic-equivalence .logic-equivalent tbody tr:last-child td:nth-last-child(-n+3):not(:last-child) {
+  border-bottom: 3px solid #654384;
+}

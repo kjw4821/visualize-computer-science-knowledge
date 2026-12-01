@@ -58,6 +58,68 @@
             </div>
           </div>
       </div>
+      <div id="logic-conditional" hidden>
+        <div class="array-concept">
+          <p>조건명제 p → q는 ‘p이면 q이다’라는 뜻이며, p가 참이고 q가 거짓일 때만 거짓</p>
+          <h3>정수의 성질</h3>
+          <p>정수 x에 대해 p는 ‘x는 4의 배수이다’, q는 ‘x는 짝수이다’</p>
+          <ul class="logic-examples">
+            <li><strong>조건명제 · p → q</strong><span>x가 4의 배수이면 짝수이다</span></li>
+            <li><strong>역 · q → p</strong><span>x가 짝수이면 4의 배수이다</span></li>
+            <li><strong>이 · ¬p → ¬q</strong><span>x가 4의 배수가 아니면 홀수이다</span></li>
+            <li><strong>대우 · ¬q → ¬p</strong><span>x가 홀수이면 4의 배수가 아니다</span></li>
+          </ul>
+          <p>6은 짝수이면서 4의 배수가 아니므로 역과 이의 반례</p>
+        </div>
+        <div id="logic-conditional-inputs" class="array-controls" role="group" aria-label="일반적인 논리식의 입력">
+          <label><input id="logic-conditional-p" type="checkbox" aria-label="p의 진리값" checked> <span id="logic-conditional-p-label">p = True</span></label>
+          <label><input id="logic-conditional-q" type="checkbox" aria-label="q의 진리값"> <span id="logic-conditional-q-label">q = False</span></label>
+        </div>
+        <div class="array-visual logic-visual">
+          <div class="visual-heading"><h3>조건명제의 진리값 비교</h3></div>
+          <div class="logic-table-wrap" tabindex="0" role="region" aria-label="현재 조합의 진리값 비교">
+            <table class="conditional-table" aria-label="현재 입력으로 계산한 네 명제의 진리값">
+              <thead><tr><th scope="col">조건명제<br>p → q</th><th scope="col">역<br>q → p</th><th scope="col">이<br>¬p → ¬q</th><th scope="col">대우<br>¬q → ¬p</th></tr></thead>
+              <tbody><tr id="logic-conditional-values"><td></td><td></td><td></td><td></td></tr></tbody>
+            </table>
+          </div>
+          <p id="logic-conditional-status" role="status"></p>
+          <details class="conditional-details">
+            <summary>전체 입력 조합 보기</summary>
+            <div class="logic-table-wrap" tabindex="0" role="region" aria-label="전체 진리표">
+              <table class="conditional-table" aria-label="네 입력 조합의 진리값">
+                <thead><tr><th scope="col">입력</th><th scope="col">p</th><th scope="col">q</th><th scope="col">p → q</th><th scope="col">q → p</th><th scope="col">¬p → ¬q</th><th scope="col">¬q → ¬p</th></tr></thead>
+                <tbody id="logic-conditional-rows"></tbody>
+              </table>
+            </div>
+            <p>조건명제와 대우, 역과 이는 각각 모든 입력 조합에서 진리값이 같은 논리적 동치</p>
+          </details>
+        </div>
+      </div>
+      <div id="logic-equivalence" hidden>
+        <div class="array-concept">
+          <p>진리표의 각 행은 하나의 입력 조합, 각 열은 하나의 논리식의 값을 표시</p>
+          <p>두 식의 결과가 모든 행에서 같으면 논리적 동치, 결과가 다른 행은 동치가 성립하지 않는 반례</p>
+        </div>
+        <div class="array-controls">
+          <label for="logic-equivalence-example">비교 예시</label>
+          <select id="logic-equivalence-example">
+            <option value="implication">조건명제의 변환</option>
+            <option value="de-morgan">드모르간 법칙</option>
+            <option value="converse">조건명제와 역</option>
+          </select>
+        </div>
+        <div class="array-visual logic-visual">
+          <div class="visual-heading"><h3>두 논리식의 진리표 비교</h3></div>
+          <div class="logic-table-wrap" tabindex="0" role="region" aria-label="진리표 비교">
+            <table class="logic-table" aria-label="입력, 중간 계산, 최종 결과 비교">
+              <thead><tr id="logic-equivalence-columns"></tr></thead>
+              <tbody id="logic-equivalence-rows"></tbody>
+            </table>
+          </div>
+          <p id="logic-equivalence-status" class="logic-result" role="status"></p>
+        </div>
+      </div>
     </section>
     <a class="back-link" href="discrete-math.html">← 이산수학 단원 목록</a>
   </main>
