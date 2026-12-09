@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>관계와 함수 · CS Knowledge</title>
   <link rel="stylesheet" href="../../shared/style.css">
+  <link rel="stylesheet" href="discrete-sets.css">
+  <link rel="stylesheet" href="discrete-relations.css">
   <script src="../../shared/algorithm-lesson.js" defer></script>
+  <script src="discrete-relations.js" defer></script>
 </head>
 <body>
   <header><a class="brand" href="../../index.html">CS Knowledge</a></header>
@@ -13,12 +16,60 @@
     <nav class="breadcrumb" aria-label="현재 위치"><a href="../../index.html">과목 목록</a><span aria-hidden="true">/</span><a href="discrete-math.html">이산수학</a><span aria-hidden="true">/</span><span aria-current="page">관계와 함수</span></nav>
     <div class="subject-intro"><p class="subject-label">DISCRETE MATHEMATICS / RELATIONS AND FUNCTIONS</p><h1>관계와 함수 <span class="english-title">Relations and Functions</span></h1></div>
     <div class="array-tabs" role="tablist" aria-label="관계와 함수 학습 주제">
-      <button type="button" id="tab-0" role="tab" aria-selected="true" aria-controls="lesson-panel" tabindex="0">관계의 표현과 성질</button>
-      <button type="button" id="tab-1" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">동치관계</button>
+      <button type="button" id="tab-0" role="tab" aria-selected="true" aria-controls="lesson-panel" tabindex="0">관계의 표현</button>
+      <button type="button" id="tab-1" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">관계의 성질과 동치관계</button>
       <button type="button" id="tab-2" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">단사·전사·전단사</button>
     </div>
     <section id="lesson-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
-      <div class="array-concept"><h2 id="lesson-topic">관계의 표현과 성질</h2><p>실습 준비 중</p></div>
+      <div class="array-concept"><h2 id="lesson-topic">관계의 표현</h2></div>
+      <div id="relations-pairs" class="sets-lesson">
+        <div class="array-concept sets-explanation">
+          <p>A × B는 A에서 첫 원소를, B에서 둘째 원소를 고른 모든 순서쌍의 집합</p>
+          <p>A에서 B로의 관계 R은 A × B의 부분집합이며, 한 원소가 여러 원소와 관계를 맺을 수 있음</p>
+        </div>
+        <div class="array-visual sets-visual relations-card">
+          <div class="visual-heading"><h3>순서쌍과 화살표</h3><button type="button" class="reset-button" id="relations-reset-pairs">초기화</button></div>
+          <p class="sets-given">A = {1, 2, 3} · B = {a, b, c}</p>
+          <p class="relations-note">행에서 첫 원소를, 열에서 둘째 원소를 확인하고 칸을 눌러 순서쌍을 추가하거나 제거</p>
+          <div class="relations-layout">
+            <div class="relations-table-wrap" role="region" aria-label="순서쌍 편집" tabindex="0"><table class="relations-matrix" id="relations-pairs-matrix" aria-label="A에서 B로의 관계"></table></div>
+            <svg id="relations-pairs-diagram" class="relations-diagram" viewBox="0 0 320 222" role="img" aria-label="관계의 화살표"></svg>
+          </div>
+          <p class="sets-result" id="relations-pairs-result" role="status"></p>
+        </div>
+      </div>
+      <div id="relations-equivalence" class="sets-lesson" hidden>
+        <div class="array-concept sets-explanation">
+          <p>반사성은 모든 원소가 자기 자신과 관계에 있고, 대칭성은 관계의 역방향도 성립하는 성질</p>
+          <p>추이성은 xRy이고 yRz이면 xRz도 성립하는 성질</p>
+          <p>세 성질을 모두 만족하는 동치관계는 집합을 서로 겹치지 않는 동치류로 나눔</p>
+        </div>
+        <div class="array-visual sets-visual relations-card">
+          <div class="visual-heading"><h3>관계의 성질 판정</h3><button type="button" class="reset-button" id="relations-reset-equivalence">초기화</button></div>
+          <p class="sets-given">A = {1, 2, 3, 4} · 기본 관계는 홀짝이 같음</p>
+          <p class="relations-note">순서쌍을 추가하거나 제거하면 판정이 갱신됨 · 붉은 칸은 성질을 만족하려면 필요한 순서쌍</p>
+          <div class="relations-table-wrap" role="region" aria-label="동치관계 편집" tabindex="0"><table class="relations-matrix" id="relations-equivalence-matrix" aria-label="A 위의 관계"></table></div>
+          <div id="relations-properties" role="status"></div>
+          <p class="sets-result" id="relations-classes" role="status"></p>
+        </div>
+      </div>
+      <div id="relations-functions" class="sets-lesson" hidden>
+        <div class="array-concept sets-explanation">
+          <p>함수는 정의역의 각 원소를 공역의 정확히 한 원소에 대응시킴</p>
+          <p>단사는 서로 다른 입력이 서로 다른 값에 대응하고, 전사는 공역의 모든 값에 대응하는 입력이 있는 함수</p>
+          <p>전단사는 단사이면서 전사인 함수</p>
+        </div>
+        <div class="array-controls" id="relations-function-controls">
+          <label for="relations-codomain">공역의 원소 수</label>
+          <select id="relations-codomain"><option>2</option><option selected>3</option><option>4</option></select>
+          <div class="relations-mapping" id="relations-mapping"></div>
+        </div>
+        <div class="array-visual sets-visual relations-card">
+          <div class="visual-heading"><h3>함수의 대응과 판정</h3><button type="button" class="reset-button" id="relations-reset-functions">초기화</button></div>
+          <svg id="relations-function-diagram" class="relations-diagram" viewBox="0 0 320 222" role="img" aria-label="함수의 대응"></svg>
+          <div id="relations-function-results" role="status"></div>
+        </div>
+      </div>
     </section>
     <a class="back-link" href="discrete-math.html">← 이산수학 단원 목록</a>
   </main>

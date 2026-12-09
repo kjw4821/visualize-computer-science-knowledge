@@ -52,7 +52,8 @@
 #lesson-topic,
 #logic-lesson h3,
 #logic-conditional h3,
-#logic-equivalence h3 {
+#logic-equivalence h3,
+#logic-inference h3 {
   color: #654384;
 }
 
@@ -145,4 +146,21 @@
 
 #logic-equivalence .logic-equivalent tbody tr:last-child td:nth-last-child(-n+3):not(:last-child) {
   border-bottom: 3px solid #654384;
+}
+
+#logic-inference .logic-inference-ignored :is(.logic-true, .logic-false) {
+  background: #f8f4fc;
+  color: #685675;
+  font-weight: 400;
+}
+
+#logic-inference .logic-premises-true {
+  outline: 2px solid #654384;
+  outline-offset: -2px;
+}
+
+#logic-inference .logic-inference-counterexample :is(td:nth-child(5), td:last-child) {
+  background: #fbe0e0;
+  color: #752829;
+  font-weight: 700;
 }

@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>집합과 집합 연산 · CS Knowledge</title>
   <link rel="stylesheet" href="../../shared/style.css">
+  <link rel="stylesheet" href="discrete-sets.css">
   <script src="../../shared/algorithm-lesson.js" defer></script>
+  <script src="discrete-sets.js" defer></script>
 </head>
 <body>
   <header><a class="brand" href="../../index.html">CS Knowledge</a></header>
@@ -13,12 +15,96 @@
     <nav class="breadcrumb" aria-label="현재 위치"><a href="../../index.html">과목 목록</a><span aria-hidden="true">/</span><a href="discrete-math.html">이산수학</a><span aria-hidden="true">/</span><span aria-current="page">집합과 집합 연산</span></nav>
     <div class="subject-intro"><p class="subject-label">DISCRETE MATHEMATICS / SETS</p><h1>집합과 집합 연산 <span class="english-title">Sets</span></h1></div>
     <div class="array-tabs" role="tablist" aria-label="집합과 집합 연산 학습 주제">
-      <button type="button" id="tab-0" role="tab" aria-selected="true" aria-controls="lesson-panel" tabindex="0">부분집합</button>
+      <button type="button" id="tab-0" role="tab" aria-selected="true" aria-controls="lesson-panel" tabindex="0">원소와 부분집합</button>
       <button type="button" id="tab-1" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">집합 연산</button>
       <button type="button" id="tab-2" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">멱집합</button>
     </div>
     <section id="lesson-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
-      <div class="array-concept"><h2 id="lesson-topic">부분집합</h2><p>실습 준비 중</p></div>
+      <div class="array-concept"><h2 id="lesson-topic">원소와 부분집합</h2></div>
+      <div id="sets-subsets" class="sets-lesson">
+        <div class="array-concept sets-explanation">
+          <p>x ∈ B는 원소 x가 집합 B에 속한다는 뜻</p>
+          <p>A ⊆ B는 A의 모든 원소가 B에 속한다는 뜻</p>
+          <p>공집합은 모든 집합의 부분집합이고, 모든 집합은 자기 자신의 부분집합</p>
+        </div>
+        <div class="array-controls">
+          <label for="sets-member">확인할 원소</label>
+          <select id="sets-member"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+          <label for="sets-subset-example">비교할 집합 A</label>
+          <select id="sets-subset-example">
+            <option value="subset">{1, 2}</option>
+            <option value="outside">{1, 4}</option>
+            <option value="empty">∅</option>
+            <option value="equal">{1, 2, 3}</option>
+          </select>
+        </div>
+        <div class="array-visual sets-visual">
+          <div class="visual-heading"><h3>원소의 소속과 집합의 포함 관계</h3><button type="button" class="reset-button" id="sets-subset-reset">초기화</button></div>
+          <p id="sets-membership" class="sets-result" role="status"></p>
+          <div class="sets-comparison">
+            <div><h4 id="sets-subset-a"></h4><ul id="sets-subset-a-elements" class="sets-chips" aria-label="A의 원소 검사"></ul></div>
+            <div><h4>B = {1, 2, 3}</h4><ul id="sets-subset-b-elements" class="sets-chips" aria-label="B의 원소"></ul></div>
+          </div>
+          <p id="sets-subset-result" class="sets-result" role="status"></p>
+        </div>
+      </div>
+      <div id="sets-operations" class="sets-lesson" hidden>
+        <div class="array-concept sets-explanation">
+          <p>합집합은 두 집합 중 하나 이상에 속한 원소, 교집합은 두 집합에 모두 속한 원소의 집합</p>
+          <p>A - B는 A에만 속한 원소, Aᶜ는 전체집합 U에서 A에 속하지 않는 원소의 집합</p>
+        </div>
+        <div class="array-controls">
+          <label for="sets-operation">집합 연산</label>
+          <select id="sets-operation">
+            <option value="union">합집합 · A ∪ B</option>
+            <option value="intersection">교집합 · A ∩ B</option>
+            <option value="a-only">차집합 · A - B</option>
+            <option value="b-only">차집합 · B - A</option>
+            <option value="complement">여집합 · Aᶜ</option>
+          </select>
+          <label for="sets-venn-element">편집할 원소</label>
+          <select id="sets-venn-element"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select>
+          <label><input type="checkbox" id="sets-in-a" checked> A에 포함</label>
+          <label><input type="checkbox" id="sets-in-b" checked> B에 포함</label>
+        </div>
+        <div class="array-visual sets-visual">
+          <div class="visual-heading"><h3>벤 다이어그램</h3><button type="button" class="reset-button" id="sets-operation-reset">초기화</button></div>
+          <p id="sets-venn-sets" class="sets-given"></p>
+          <svg id="sets-venn" class="sets-venn" viewBox="0 0 340 228" role="img" aria-labelledby="sets-venn-title sets-venn-description">
+            <title id="sets-venn-title">전체집합 U 안의 집합 A와 B</title>
+            <desc id="sets-venn-description"></desc>
+            <rect class="sets-region" data-region="0" x="4" y="4" width="332" height="220" rx="12"/>
+            <path class="sets-region" data-region="1" d="M170 43.016 A76 76 0 1 0 170 166.984 A76 76 0 0 1 170 43.016 Z"/>
+            <path class="sets-region" data-region="2" d="M170 43.016 A76 76 0 0 1 170 166.984 A76 76 0 1 0 170 43.016 Z"/>
+            <path class="sets-region" data-region="3" d="M170 43.016 A76 76 0 0 1 170 166.984 A76 76 0 0 1 170 43.016 Z"/>
+            <circle class="sets-venn-outline" cx="126" cy="105" r="76"/>
+            <circle class="sets-venn-outline" cx="214" cy="105" r="76"/>
+            <g class="sets-venn-labels"><text x="16" y="25">U</text><text x="99" y="56">A</text><text x="241" y="56">B</text></g>
+            <g id="sets-venn-elements"></g>
+          </svg>
+          <p id="sets-operation-result" class="sets-result" role="status"></p>
+        </div>
+      </div>
+      <div id="sets-power" class="sets-lesson" hidden>
+        <div class="array-concept sets-explanation">
+          <p>멱집합 𝒫(A)는 집합 A의 모든 부분집합을 원소로 모은 집합</p>
+          <p>원소마다 포함하거나 제외하는 두 가지 선택이 있으므로, A의 원소가 n개이면 부분집합은 2ⁿ개</p>
+        </div>
+        <div class="array-controls">
+          <label for="sets-power-size">A의 원소 수</label>
+          <select id="sets-power-size"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
+        </div>
+        <fieldset class="sets-power-input">
+          <legend>부분집합에 포함할 원소</legend>
+          <div id="sets-power-choices" class="array-controls"></div>
+        </fieldset>
+        <div class="array-visual sets-visual">
+          <div class="visual-heading"><h3>원소 수별 부분집합</h3><button type="button" class="reset-button" id="sets-power-reset">초기화</button></div>
+          <p id="sets-power-total" class="sets-given"></p>
+          <div id="sets-power-groups" class="sets-power-groups"></div>
+          <p id="sets-power-result" class="sets-result" role="status"></p>
+        </div>
+      </div>
     </section>
     <a class="back-link" href="discrete-math.html">← 이산수학 단원 목록</a>
   </main>

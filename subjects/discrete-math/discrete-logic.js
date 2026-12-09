@@ -144,19 +144,67 @@ function drawEquivalence() {
     : `${combinations.length}개 조합에서 두 식의 결과가 같으므로 논리적 동치 (${example.results.join(' ≡ ')})`;
 }
 
+const inferencePropositions = {
+  p: { formula: 'p', sentence: '비가 온다', evaluate: p => p },
+  q: { formula: 'q', sentence: '운동장이 젖는다', evaluate: (p, q) => q },
+  notP: { formula: '¬p', sentence: '비가 오지 않는다', evaluate: p => !p },
+  notQ: { formula: '¬q', sentence: '운동장이 젖지 않는다', evaluate: (p, q) => !q }
+};
+
+const inferenceExamples = {
+  'affirm-antecedent': ['p', 'q'],
+  'deny-consequent': ['notQ', 'notP'],
+  'affirm-consequent': ['q', 'p'],
+  'deny-antecedent': ['notP', 'notQ']
+};
+
+function drawInference() {
+  const choice = getLogic('inference-example').value;
+  const [premise, conclusion] = inferenceExamples[choice].map(key => inferencePropositions[key]);
+  getLogic('inference-premise-form').textContent = `전제 2 · ${premise.formula}`;
+  getLogic('inference-premise').textContent = premise.sentence;
+  getLogic('inference-conclusion-form').textContent = `결론 · ${conclusion.formula}`;
+  getLogic('inference-conclusion').textContent = `따라서 ${conclusion.sentence}`;
+
+  const body = getLogic('inference-rows');
+  body.replaceChildren();
+  const counterexamples = [];
+  combinations.forEach(([p, q]) => {
+    const first = implies(p, q);
+    const second = premise.evaluate(p, q);
+    const result = conclusion.evaluate(p, q);
+    const premisesTrue = first && second;
+    const counterexample = premisesTrue && !result;
+    const row = body.insertRow();
+    [p, q, first, second, result].forEach(value => showTruth(row.insertCell(), value));
+    row.classList.toggle('logic-premises-true', premisesTrue);
+    row.classList.toggle('logic-inference-ignored', !premisesTrue);
+    row.classList.toggle('logic-inference-counterexample', counterexample);
+    row.insertCell().textContent = counterexample ? '반례' : premisesTrue ? '전제 모두 참' : '전제에 거짓 포함';
+    if (counterexample) counterexamples.push(`p = ${truth(p)}, q = ${truth(q)}`);
+  });
+
+  const status = getLogic('inference-status');
+  if (counterexamples.length) {
+    status.textContent = `반례 (${counterexamples.join(' / ')})에서 전제가 모두 참이고 결론이 거짓이므로 타당하지 않은 추론 · 비가 오지 않아도 스프링클러로 운동장이 젖을 수 있음`;
+  } else {
+    const note = choice === 'deny-consequent' ? ' · 조건명제의 대우 ¬q → ¬p를 적용' : '';
+    status.textContent = `전제가 모두 참인 경우 결론도 항상 참이므로 타당한 추론${note}`;
+  }
+}
+
+const logicLessons = ['lesson', 'conditional', 'equivalence', 'inference'];
 panel.addEventListener('lesson-tab-change', event => {
-  const operations = event.detail === 'tab-0';
-  const conditional = event.detail === 'tab-1';
-  const equivalence = event.detail === 'tab-2';
-  getLogic('pending').hidden = operations || conditional || equivalence;
-  getLogic('lesson').hidden = !operations;
-  getLogic('conditional').hidden = !conditional;
-  getLogic('equivalence').hidden = !equivalence;
+  logicLessons.forEach((lesson, index) => {
+    getLogic(lesson).hidden = event.detail !== `tab-${index}`;
+  });
 });
 
 getLogic('inputs').addEventListener('change', drawLogic);
 getLogic('conditional-inputs').addEventListener('change', drawConditional);
 getLogic('equivalence-example').addEventListener('change', drawEquivalence);
+getLogic('inference-example').addEventListener('change', drawInference);
 drawLogic();
 drawConditional();
 drawEquivalence();
+drawInference();

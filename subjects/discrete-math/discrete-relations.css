@@ -1,0 +1,93 @@
+.relations-card {
+  margin-top: 1rem;
+}
+
+.relations-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  align-items: center;
+}
+
+.relations-note {
+  color: #685675;
+  text-align: center;
+}
+
+.relations-table-wrap {
+  overflow-x: auto;
+  padding: 0.25rem;
+}
+
+.relations-matrix {
+  margin-inline: auto;
+  border-spacing: 0.25rem;
+  text-align: center;
+  color: #654384;
+}
+
+.relations-matrix button {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0.25rem;
+  border: 1px solid #d8c9ef;
+  border-radius: 8px;
+  background: #fff;
+  color: #654384;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.relations-matrix button:focus-visible,
+.relations-table-wrap:focus-visible {
+  outline: 2px solid #654384;
+  outline-offset: 2px;
+}
+
+.relations-matrix button[aria-pressed="true"] {
+  background: #e2f4bf;
+  color: #284314;
+}
+
+.relations-matrix .relations-missing {
+  background: #fbe0e0;
+  color: #752829;
+}
+
+.relations-mapping {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.relations-diagram {
+  display: block;
+  width: min(100%, 24rem);
+  margin-inline: auto;
+}
+
+.relations-diagram circle {
+  fill: #f3ecfa;
+  stroke: #a78aba;
+}
+
+.relations-diagram line {
+  stroke: #8662a5;
+  stroke-width: 1.5;
+}
+
+.relations-diagram text {
+  fill: #654384;
+  text-anchor: middle;
+  font-weight: 700;
+}
+
+.relations-diagram circle.relations-conflict {
+  fill: #fbe0e0;
+  stroke: #a34950;
+}
+
+.relations-diagram line.relations-conflict {
+  stroke: #a34950;
+}

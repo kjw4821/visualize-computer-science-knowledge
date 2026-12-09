@@ -21,7 +21,7 @@
       <button type="button" id="tab-3" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">추론과 타당성</button>
     </div>
     <section id="lesson-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
-      <div class="array-concept"><h2 id="lesson-topic">명제와 논리 연산</h2><p id="logic-pending" hidden>실습 준비 중</p></div>
+      <div class="array-concept"><h2 id="lesson-topic">명제와 논리 연산</h2></div>
       <div id="logic-lesson">
         <div class="array-concept">
           <p>명제는 참 또는 거짓을 판정할 수 있는 문장</p>
@@ -118,6 +118,41 @@
             </table>
           </div>
           <p id="logic-equivalence-status" class="logic-result" role="status"></p>
+        </div>
+      </div>
+      <div id="logic-inference" hidden>
+        <div class="array-concept">
+          <p>전제는 결론을 이끌어 내기 위해 참이라고 가정하는 명제</p>
+          <p>전제가 모두 참일 때 결론이 항상 참이면 타당한 추론</p>
+          <p>전제가 모두 참인데 결론이 거짓인 입력 조합은 반례</p>
+        </div>
+        <div class="array-controls">
+          <label for="logic-inference-example">추론 형식</label>
+          <select id="logic-inference-example">
+            <option value="affirm-antecedent">전건 긍정</option>
+            <option value="deny-consequent">후건 부정</option>
+            <option value="affirm-consequent">후건 긍정</option>
+            <option value="deny-antecedent">전건 부정</option>
+          </select>
+        </div>
+        <div class="array-visual logic-visual">
+          <div class="visual-heading"><h3>진리표로 타당성 확인</h3></div>
+          <p>p는 ‘비가 온다’, q는 ‘운동장이 젖는다’</p>
+          <ul class="logic-examples">
+            <li><strong>전제 1 · p → q</strong><span>비가 오면 운동장이 젖는다</span></li>
+            <li><strong id="logic-inference-premise-form"></strong><span id="logic-inference-premise"></span></li>
+            <li><strong id="logic-inference-conclusion-form"></strong><span id="logic-inference-conclusion"></span></li>
+          </ul>
+          <div class="logic-table-wrap" tabindex="0" role="region" aria-label="추론의 진리표">
+            <table class="logic-table" aria-label="전제와 결론의 진리값">
+              <thead><tr><th scope="col">p</th><th scope="col">q</th><th scope="col">전제 1</th><th scope="col">전제 2</th><th scope="col">결론</th><th scope="col">확인</th></tr></thead>
+              <tbody id="logic-inference-rows"></tbody>
+            </table>
+          </div>
+          <p id="logic-inference-status" class="logic-result" role="status"></p>
+        </div>
+        <div class="array-concept">
+          <p>(전제 1 ∧ 전제 2) → 결론이 모든 입력 조합에서 참인 항진명제이면 타당한 추론</p>
         </div>
       </div>
     </section>
