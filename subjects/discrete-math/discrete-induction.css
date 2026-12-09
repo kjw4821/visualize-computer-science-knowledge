@@ -1,0 +1,71 @@
+.induction-explanation,
+.induction-frames li {
+  background: #f6f0fb;
+  border: 1px solid #dfcfee;
+  border-radius: 12px;
+  color: #705f80;
+  padding: 0.8rem 1rem;
+}
+
+.induction-explanation {
+  margin-bottom: 1rem;
+}
+
+.induction-explanation p {
+  margin: 0.35rem 0;
+}
+
+.induction-explanation strong,
+.induction-formula,
+.induction-frames strong {
+  color: #654384;
+}
+
+.induction-formula {
+  font-weight: 700;
+}
+
+.induction-formula,
+.induction-frames {
+  margin-inline: 1rem;
+}
+
+.induction-frames {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+  gap: 0.65rem;
+  padding: 0;
+  list-style: none;
+}
+
+.induction-frames li {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  transition: background-color 0.35s, border-color 0.35s;
+}
+
+.induction-frames .confirmed {
+  background: #eef8e9;
+  border-color: #bcd8ae;
+}
+
+.induction-frames .reference {
+  background: #ede1f7;
+  border-color: #b797cf;
+}
+
+.induction-frames .current {
+  outline: 2px solid #654384;
+  outline-offset: -2px;
+}
+
+.induction-lesson [hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .induction-frames li {
+    transition: none;
+  }
+}

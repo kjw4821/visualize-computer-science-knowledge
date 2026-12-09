@@ -1,0 +1,185 @@
+#lesson-topic,
+.counting-lesson h3,
+.counting-lesson h4,
+.counting-lesson .array-controls label,
+.counting-result {
+  color: #654384;
+}
+
+.counting-explanation,
+.counting-group {
+  padding: 0.75rem 1rem;
+  border: 1px solid #e8ddf3;
+  border-radius: 12px;
+  background: #f3ecfa;
+  color: #685675;
+}
+
+.counting-explanation p {
+  margin: 0;
+  color: inherit;
+}
+
+.counting-explanation p + p {
+  margin-top: 0.35rem;
+}
+
+.counting-lesson .array-controls {
+  padding-block: 1rem;
+}
+
+.counting-visual {
+  margin-top: 0.75rem;
+  padding: 1rem;
+  border-color: #e4d9ee;
+  background: #fdfbff;
+}
+
+.counting-visual .visual-heading {
+  padding: 0;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.counting-columns,
+.counting-branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.counting-group h4 {
+  margin: 0 0 0.5rem;
+}
+
+.counting-items,
+.counting-branches {
+  padding: 0;
+  list-style: none;
+}
+
+.counting-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.counting-chip,
+.counting-root {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #ccb8e3;
+  border-radius: 8px;
+  background: #fff;
+  color: #654384;
+  font: inherit;
+  font-weight: 700;
+}
+
+button.counting-chip {
+  cursor: pointer;
+}
+
+button.counting-chip:focus-visible {
+  outline: 2px solid #654384;
+  outline-offset: 2px;
+}
+
+.counting-chip.is-related {
+  border-color: #654384;
+  background: #e7d8f5;
+  box-shadow: inset 0 0 0 1px #654384;
+}
+
+.counting-chip[aria-pressed="true"] {
+  border-color: #654384;
+  background: #654384;
+  color: #fff;
+}
+
+.counting-root {
+  width: fit-content;
+  margin: 0.9rem auto 0;
+}
+
+.counting-branches {
+  position: relative;
+  margin: 0;
+  padding-top: 1.5rem;
+}
+
+.counting-branches::before,
+.counting-branches > li::before {
+  position: absolute;
+  width: 1px;
+  background: #9676b4;
+  content: "";
+}
+
+.counting-branches::before {
+  height: 0.75rem;
+  left: 50%;
+  top: 0;
+}
+
+.counting-branches > li {
+  position: relative;
+}
+
+.counting-branches > li::before {
+  height: 0.75rem;
+  left: 50%;
+  top: -0.8rem;
+}
+
+.counting-branches > li:not(:only-child)::after {
+  position: absolute;
+  top: -0.8rem;
+  left: -0.4rem;
+  right: -0.4rem;
+  border-top: 1px solid #9676b4;
+  content: "";
+}
+
+.counting-branches > li:first-child::after { left: 50%; }
+.counting-branches > li:last-child::after { right: 50%; }
+
+.counting-branches {
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+}
+
+.counting-branches .counting-chip {
+  overflow-wrap: anywhere;
+}
+
+.counting-result,
+.counting-summary,
+.counting-hint {
+  margin: 0.9rem 0 0;
+  text-align: center;
+}
+
+.counting-result { font-weight: 700; }
+.counting-hint, .counting-summary { color: #685675; }
+.counting-result + .counting-columns { margin-top: 0.6rem; }
+
+.counting-scroll { overflow-x: auto; }
+
+.counting-pascal {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  min-width: max-content;
+  padding: 0.75rem 0.3rem;
+}
+
+.counting-pascal-row {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.counting-pascal-row button {
+  width: 2.5rem;
+  padding-inline: 0;
+}

@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>수학적 귀납법과 점화식 · CS Knowledge</title>
   <link rel="stylesheet" href="../../shared/style.css">
+  <link rel="stylesheet" href="discrete-induction.css">
   <script src="../../shared/algorithm-lesson.js" defer></script>
+  <script src="../../shared/step-player.js" defer></script>
+  <script src="../../shared/dp-playback.js" defer></script>
+  <script src="discrete-induction.js" defer></script>
 </head>
 <body>
   <header><a class="brand" href="../../index.html">CS Knowledge</a></header>
@@ -18,9 +22,49 @@
       <button type="button" id="tab-2" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">점화식과 초깃값</button>
     </div>
     <section id="lesson-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
-      <div class="array-concept"><h2 id="lesson-topic">기초 단계와 귀납 단계</h2><p>실습 준비 중</p></div>
+      <div class="array-concept"><h2 id="lesson-topic">기초 단계와 귀납 단계</h2></div>
+      <div class="induction-lesson">
+        <div class="induction-explanation">
+          <p><strong>기초 단계</strong> · 시작 명제 P(1)이 참임을 증명</p>
+          <p><strong>귀납 단계</strong> · 임의의 정수 k ≥ 1에서 P(k)를 가정하고 P(k + 1)을 증명</p>
+          <p>두 단계를 모두 증명하면 모든 정수 n ≥ 1에 대해 P(n)이 성립</p>
+        </div>
+      </div>
+      <div class="induction-lesson" hidden>
+        <div class="induction-explanation">
+          <p>n = 1에서 합 공식을 확인한 뒤, k개 항의 합에 다음 항을 더해 k + 1개 항의 공식을 도출</p>
+        </div>
+      </div>
+      <div class="induction-lesson" hidden>
+        <div class="induction-explanation">
+          <p><strong>점화식</strong> · 앞에서 계산한 항으로 다음 항을 구하는 식</p>
+          <p><strong>초깃값</strong> · 첫 계산에 필요한 출발값 · 바로 앞 두 항을 쓰는 피보나치 수열은 두 항부터 지정</p>
+        </div>
+      </div>
     </section>
     <a class="back-link" href="discrete-math.html">← 이산수학 단원 목록</a>
   </main>
+  <template id="induction-player">
+    <form novalidate>
+      <div class="array-controls" data-part="inputs"></div>
+      <p data-part="error" role="alert" hidden>초깃값은 -9~9, 마지막 항의 번호는 2~8 사이의 정수로 입력하세요</p>
+      <div class="array-visual">
+        <div class="visual-heading"><h3 data-part="heading"></h3><button type="submit" class="reset-button" data-part="start">시작</button></div>
+        <p class="induction-formula" data-part="formula"></p>
+        <ol class="induction-frames" data-part="frames"></ol>
+      </div>
+    </form>
+    <div class="array-feedback" data-part="feedback" aria-live="polite" aria-atomic="true" hidden>
+      <strong><code data-part="code"></code></strong><p><strong data-part="description"></strong></p>
+    </div>
+    <div class="step-controls" data-part="controls" hidden>
+      <button type="button" data-part="prev" aria-label="이전 단계">←</button>
+      <div class="step-playback">
+        <div class="step-caption"><span data-part="step"></span><label class="step-mode"><span data-part="mode"></span><input type="checkbox" data-part="auto" checked aria-label="자동 진행"></label></div>
+        <div data-part="progress" class="step-progress" aria-hidden="true"></div>
+      </div>
+      <button type="button" data-part="next" aria-label="다음 단계">→</button>
+    </div>
+  </template>
 </body>
 </html>

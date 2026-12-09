@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>경우의 수 · CS Knowledge</title>
   <link rel="stylesheet" href="../../shared/style.css">
+  <link rel="stylesheet" href="discrete-counting.css">
   <script src="../../shared/algorithm-lesson.js" defer></script>
+  <script src="discrete-counting.js" defer></script>
 </head>
 <body>
   <header><a class="brand" href="../../index.html">CS Knowledge</a></header>
@@ -18,7 +20,59 @@
       <button type="button" id="tab-2" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">이항계수</button>
     </div>
     <section id="lesson-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
-      <div class="array-concept"><h2 id="lesson-topic">합의 법칙과 곱의 법칙</h2><p>실습 준비 중</p></div>
+      <div class="array-concept"><h2 id="lesson-topic">합의 법칙과 곱의 법칙</h2></div>
+      <div class="counting-lesson">
+        <div class="array-concept counting-explanation">
+          <p><strong>합의 법칙</strong> · 서로 겹치지 않는 두 종류 중 한 가지를 고르면 각 종류의 선택지 수를 더함</p>
+          <p><strong>곱의 법칙</strong> · 첫 선택마다 가능한 다음 선택의 수가 같으면 두 단계의 선택지 수를 곱함</p>
+        </div>
+        <div class="array-controls">
+          <label for="counting-rule">선택 방식</label>
+          <select id="counting-rule"><option value="sum">음료 또는 디저트 하나</option><option value="product">음료와 디저트 하나씩</option></select>
+          <label for="counting-drinks">음료 수</label>
+          <select id="counting-drinks"><option>1</option><option selected>2</option><option>3</option></select>
+          <label for="counting-desserts">디저트 수</label>
+          <select id="counting-desserts"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
+        </div>
+        <div class="array-visual counting-visual">
+          <div class="visual-heading"><h3>선택지와 가능한 결과</h3><button type="button" class="reset-button" id="counting-rule-reset">초기화</button></div>
+          <div id="counting-choices"></div>
+          <p id="counting-rule-result" class="counting-result" role="status"></p>
+        </div>
+      </div>
+      <div class="counting-lesson" hidden>
+        <div class="array-concept counting-explanation">
+          <p><strong>순열</strong> · 서로 다른 n개에서 r개를 골라 순서대로 나열 · AB와 BA는 서로 다른 순열</p>
+          <p><strong>조합</strong> · 서로 다른 n개에서 순서에 관계없이 r개를 선택 · AB와 BA는 같은 조합 {A, B}</p>
+          <p>각 원소는 한 번씩만 선택 · 0개를 고르는 방법은 빈 선택 한 가지</p>
+        </div>
+        <div class="array-controls">
+          <label for="counting-size">전체 원소 수 n</label>
+          <select id="counting-size"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
+          <label for="counting-picks">고를 원소 수 r</label><select id="counting-picks"></select>
+        </div>
+        <div class="array-visual counting-visual">
+          <div class="visual-heading"><h3>순열과 조합 비교</h3><button type="button" class="reset-button" id="counting-arrangement-reset">초기화</button></div>
+          <p id="counting-elements" class="counting-result"></p>
+          <div class="counting-columns">
+            <div class="counting-group"><h4 id="counting-permutation-heading"></h4><ul id="counting-permutations" class="counting-items"></ul></div>
+            <div class="counting-group"><h4 id="counting-combination-heading"></h4><div id="counting-combinations" class="counting-items" role="group" aria-label="강조할 조합"></div></div>
+          </div>
+          <p id="counting-arrangement-result" class="counting-result" role="status"></p>
+        </div>
+      </div>
+      <div class="counting-lesson" hidden>
+        <div class="array-concept counting-explanation">
+          <p><strong>이항계수 C(n, r)</strong> · n개 중 r개를 고르는 조합의 수</p>
+          <p>(x + y)ⁿ의 n개 괄호 중 r개에서 y를 고르면 xⁿ⁻ʳyʳ가 만들어지므로 이 항의 계수는 C(n, r)</p>
+        </div>
+        <div class="array-visual counting-visual">
+          <div class="visual-heading"><h3>파스칼 삼각형</h3><button type="button" class="reset-button" id="counting-pascal-reset">초기화</button></div>
+          <p class="counting-hint">칸을 선택해 위쪽 두 칸의 합과 전개식의 해당 항을 확인</p>
+          <div class="counting-scroll"><div id="counting-pascal" class="counting-pascal" role="group" aria-label="파스칼 삼각형의 이항계수"></div></div>
+          <div id="counting-pascal-result" class="counting-summary" role="status"></div>
+        </div>
+      </div>
     </section>
     <a class="back-link" href="discrete-math.html">← 이산수학 단원 목록</a>
   </main>
