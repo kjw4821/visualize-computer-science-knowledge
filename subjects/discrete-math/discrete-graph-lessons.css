@@ -1,0 +1,104 @@
+.graph-explanation {
+  padding: 0.9rem 1rem;
+  border: 1px solid #dfcfee;
+  border-radius: 12px;
+  background: #f6f0fb;
+  color: #705f80;
+}
+
+.graph-summary,
+.discrete-graph-lesson [data-part="error"] {
+  margin: 0.75rem 1rem 1rem;
+  color: #654384;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.graph-edge-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.graph-edge-buttons button {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid #dfcfee;
+  border-radius: 8px;
+  background: #fff;
+  color: #654384;
+  font: inherit;
+}
+
+.graph-edge-buttons button[aria-pressed="true"] {
+  background: #eee2f8;
+  border-color: #8763a7;
+  font-weight: 700;
+}
+
+.graph-degrees {
+  width: min(calc(100% - 2rem), 440px);
+  margin: 0 auto 1rem;
+  border-collapse: collapse;
+  text-align: center;
+  color: #654384;
+}
+
+.graph-degrees th,
+.graph-degrees td {
+  padding: 0.4rem;
+  border: 1px solid #dfcfee;
+}
+
+.graph-degrees caption,
+.graph-degrees th {
+  padding-block: 0.4rem;
+  font-weight: 700;
+}
+
+.graph-degrees .graph-selected-degree {
+  background: #eee2f8;
+  font-weight: 700;
+}
+
+.discrete-graph-lesson [hidden],
+.discrete-graph-canvas .graph-hidden {
+  display: none;
+}
+
+.discrete-graph-canvas svg {
+  display: block;
+  width: min(100%, 440px);
+  margin-inline: auto;
+}
+
+.discrete-graph-canvas line,
+.discrete-graph-canvas circle {
+  stroke: #9b83ae;
+  stroke-width: 2;
+  transition: stroke 0.35s, fill 0.35s;
+}
+
+.discrete-graph-canvas circle { fill: #f3ecfa; }
+.discrete-graph-canvas text {
+  fill: #513569;
+  text-anchor: middle;
+  font-weight: 700;
+}
+
+.discrete-graph-canvas [data-group="1"] circle { fill: #e2f4e6; stroke: #4d8263; }
+.discrete-graph-canvas [data-group="2"] circle { fill: #fff0da; stroke: #a57638; }
+.discrete-graph-canvas [data-group="3"] circle { fill: #e2f2fa; stroke: #497793; }
+.discrete-graph-canvas [data-group="4"] circle { fill: #fce6ee; stroke: #99526b; }
+.discrete-graph-canvas .graph-marked circle { fill: #fae1ed; stroke: #98516a; stroke-width: 3; }
+.discrete-graph-canvas .graph-current circle { fill: #654384; stroke: #654384; }
+.discrete-graph-canvas .graph-current text { fill: #fff; }
+.discrete-graph-canvas .graph-secondary { stroke: #9568b6; stroke-width: 4; stroke-dasharray: 7 4; }
+.discrete-graph-canvas .graph-primary { stroke: #377552; stroke-width: 5; stroke-dasharray: none; }
+.discrete-graph-canvas .graph-secondary.graph-primary { stroke-dasharray: 7 4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .discrete-graph-canvas line,
+  .discrete-graph-canvas circle { transition: none; }
+}

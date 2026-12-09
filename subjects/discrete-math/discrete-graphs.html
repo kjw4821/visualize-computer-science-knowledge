@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>그래프 이론 · CS Knowledge</title>
   <link rel="stylesheet" href="../../shared/style.css">
+  <link rel="stylesheet" href="discrete-graph-lessons.css">
   <script src="../../shared/algorithm-lesson.js" defer></script>
+  <script src="../../shared/step-player.js" defer></script>
+  <script src="../../shared/dp-playback.js" defer></script>
+  <script src="discrete-graph-model.js" defer></script>
+  <script src="discrete-graph-lessons.js" defer></script>
 </head>
 <body>
   <header><a class="brand" href="../../index.html">CS Knowledge</a></header>
@@ -17,10 +22,32 @@
       <button type="button" id="tab-1" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">연결성과 경로·사이클</button>
       <button type="button" id="tab-2" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">오일러 경로</button>
     </div>
-    <section id="lesson-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
-      <div class="array-concept"><h2 id="lesson-topic">정점·간선·차수</h2><p>실습 준비 중</p></div>
+    <section id="lesson-panel" data-unit="graphs" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
+      <div class="array-concept"><h2 id="lesson-topic">정점·간선·차수</h2></div>
     </section>
     <a class="back-link" href="discrete-math.html">← 이산수학 단원 목록</a>
   </main>
+  <template id="graph-player">
+    <form>
+      <div class="array-controls" data-part="inputs"></div>
+      <p data-part="error" role="status" hidden></p>
+      <div class="array-visual">
+        <div class="visual-heading"><h3 data-part="heading"></h3><button type="submit" class="reset-button" data-part="start">시작</button></div>
+        <p class="graph-summary" data-part="formula" role="status"></p>
+        <div class="discrete-graph-canvas" data-part="canvas"></div>
+      </div>
+    </form>
+    <div class="array-feedback" data-part="feedback" aria-live="polite" aria-atomic="true" hidden>
+      <strong><code data-part="code"></code></strong><p><strong data-part="description"></strong></p>
+    </div>
+    <div class="step-controls" data-part="controls" hidden>
+      <button type="button" data-part="prev" aria-label="이전 단계">←</button>
+      <div class="step-playback">
+        <div class="step-caption"><span data-part="step"></span><label class="step-mode"><span data-part="mode"></span><input type="checkbox" data-part="auto" checked aria-label="자동 진행"></label></div>
+        <div data-part="progress" class="step-progress" aria-hidden="true"></div>
+      </div>
+      <button type="button" data-part="next" aria-label="다음 단계">→</button>
+    </div>
+  </template>
 </body>
 </html>
