@@ -1,0 +1,107 @@
+.distribution-controls {
+  margin-bottom: 1rem;
+}
+
+.distribution-explanation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.distribution-formula {
+  display: grid;
+  gap: .35rem;
+  padding: .6rem .85rem;
+  border: 1px solid #e5d6f0;
+  border-radius: 12px;
+  background: #fff;
+  color: #654384;
+}
+
+.distribution-controls label {
+  flex-wrap: wrap;
+  font-size: .875rem;
+}
+
+.distribution-visual {
+  padding: 1rem clamp(.5rem, 3vw, 1.5rem) 0;
+}
+
+.distribution-pair,
+.distribution-mapping {
+  display: grid;
+  gap: 1rem;
+  align-items: center;
+}
+
+.distribution-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.distribution-mapping {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1.6fr);
+}
+
+.distribution-mapping strong,
+.distribution-figure figcaption {
+  color: #654384;
+  font-weight: 700;
+}
+
+.distribution-mapping .probability-blocks {
+  grid-template-columns: repeat(auto-fit, minmax(2.5rem, 1fr));
+}
+
+.distribution-figure {
+  min-width: 0;
+  max-width: 40rem;
+  margin: 0;
+}
+
+.distribution-figure svg {
+  display: block;
+  width: 100%;
+}
+
+.distribution-figure text {
+  fill: #654384;
+  font-size: 14px;
+}
+
+.distribution-axis,
+.distribution-line,
+.distribution-marker {
+  fill: none;
+  stroke-width: 2;
+}
+
+.distribution-axis { stroke: #cfbddb; }
+.distribution-line { stroke: #654384; }
+.distribution-marker { stroke: #654384; stroke-dasharray: 5 4; }
+.distribution-bar { fill: #c6addb; }
+.distribution-bar.is-selected { fill: #654384; }
+.distribution-shade { fill: #e6d6f1; }
+
+.distribution-table { overflow-x: auto; }
+
+.distribution-table table {
+  border-collapse: collapse;
+  width: 100%;
+  color: #654384;
+  text-align: center;
+}
+
+.distribution-table th,
+.distribution-table td {
+  border-bottom: 1px solid #e5d6f0;
+  padding: .35rem;
+}
+
+@media (max-width: 690px) {
+  .distribution-explanation,
+  .distribution-pair,
+  .distribution-mapping {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
