@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>확률과 랜덤변수 · CS Knowledge</title>
+  <link rel="stylesheet" href="../../shared/style.css">
+</head>
+<body>
+  <header><a class="brand" href="../../index.html">CS Knowledge</a></header>
+  <main class="structures-page algorithms-page">
+    <nav class="breadcrumb" aria-label="현재 위치"><a href="../../index.html">과목 목록</a><span aria-hidden="true">/</span><span aria-current="page">확률과 랜덤변수</span></nav>
+    <div class="subject-intro"><p class="subject-label">PROBABILITY AND RANDOM VARIABLES</p><h1>확률과 랜덤변수</h1><p>주사위와 동전 실험에서 시작해 확률분포와 표본평균까지 학습</p></div>
+    <aside class="learning-path" aria-label="권장 학습 순서"><strong>권장 학습 순서</strong><ol><li>확률 실험과 사건</li><li>조건부확률과 독립</li><li>랜덤변수와 확률분포</li><li>기댓값과 분산</li><li>이산확률분포</li><li>연속확률분포</li><li>결합분포와 상관</li><li>표본평균과 극한정리</li></ol></aside>
+    <section class="concept-group" aria-labelledby="group-0">
+      <div class="group-heading"><span class="group-number">01</span><div><h2 id="group-0">확률의 기초</h2><p>사건을 정하고 조건에 따른 확률 변화 살펴보기</p></div><span class="group-count">2개 단원</span></div>
+      <ul class="concept-grid">
+        <li class="concept-card"><a class="concept-card-link" href="events.html">
+          <div class="concept-diagram algorithm-card-mark" aria-hidden="true"><svg viewBox="0 0 250 96"><text class="algorithm-big-o" x="125" y="49">⚀ ⚁ ⚂</text><text class="index" x="125" y="75">Ω = {1, 2, 3, 4, 5, 6}</text></svg></div>
+          <div class="concept-body"><div class="concept-name"><h3>확률 실험과 사건</h3><span>Probability Experiments and Events</span></div><p>표본공간과 사건 · 사건의 연산 · 확률과 상대도수</p><span class="preparing lesson-ready">학습하기 →</span></div>
+        </a></li>
+        <li class="concept-card"><a class="concept-card-link" href="conditional.html">
+          <div class="concept-diagram algorithm-card-mark" aria-hidden="true"><svg viewBox="0 0 250 96"><text class="algorithm-big-o" x="125" y="49">{2, 4, 6}</text><text class="index" x="125" y="75">짝수 중 4 이상은 2/3</text></svg></div>
+          <div class="concept-body"><div class="concept-name"><h3>조건부확률과 독립</h3><span>Conditional Probability and Independence</span></div><p>조건부확률 · 곱셈법칙과 독립 · 전확률과 베이즈 정리</p><span class="preparing lesson-ready">학습하기 →</span></div>
+        </a></li>
+      </ul>
+    </section>
+    <section class="concept-group" aria-labelledby="group-1">
+      <div class="group-heading"><span class="group-number">02</span><div><h2 id="group-1">랜덤변수와 분포</h2><p>실험 결과를 수로 표현하고 분포의 중심과 퍼짐 비교하기</p></div><span class="group-count">4개 단원</span></div>
+      <ul class="concept-grid">
+        <li class="concept-card"><a class="concept-card-link" href="variables.html">
+          <div class="concept-diagram algorithm-card-mark" aria-hidden="true"><svg viewBox="0 0 250 96"><text class="algorithm-big-o" x="125" y="49">HT, TH → 1</text><text class="index" x="125" y="75">동전 두 개의 앞면 개수</text></svg></div>
+          <div class="concept-body"><div class="concept-name"><h3>랜덤변수와 확률분포</h3><span>Random Variables and Probability Distributions</span></div><p>실험 결과와 랜덤변수 · 이산형과 연속형 · 누적분포함수(CDF)</p><span class="preparing">실습 준비 중</span></div>
+        </a></li>
+        <li class="concept-card"><a class="concept-card-link" href="moments.html">
+          <div class="concept-diagram algorithm-card-mark" aria-hidden="true"><svg viewBox="0 0 250 96"><text class="algorithm-big-o" x="125" y="49">−1   μ   +1</text><text class="index" x="125" y="75">평균을 중심으로 한 퍼짐</text></svg></div>
+          <div class="concept-body"><div class="concept-name"><h3>기댓값과 분산</h3><span>Expectation and Variance</span></div><p>기댓값 · 분산과 표준편차 · 선형 변환</p><span class="preparing">실습 준비 중</span></div>
+        </a></li>
+        <li class="concept-card"><a class="concept-card-link" href="discrete.html">
+          <div class="concept-diagram algorithm-card-mark" aria-hidden="true"><svg viewBox="0 0 250 96"><text class="algorithm-big-o" x="125" y="49">▂ ▅ █ ▅ ▂</text><text class="index" x="125" y="75">이항분포의 확률질량</text></svg></div>
+          <div class="concept-body"><div class="concept-name"><h3>이산확률분포</h3><span>Discrete Probability Distributions</span></div><p>베르누이·이항분포 · 기하분포 · 포아송분포</p><span class="preparing">실습 준비 중</span></div>
+        </a></li>
+        <li class="concept-card"><a class="concept-card-link" href="continuous.html">
+          <div class="concept-diagram algorithm-card-mark" aria-hidden="true"><svg viewBox="0 0 250 96"><text class="algorithm-big-o" x="125" y="49">P(a ≤ X ≤ b)</text><text class="index" x="125" y="75">밀도곡선 아래의 면적</text></svg></div>
+          <div class="concept-body"><div class="concept-name"><h3>연속확률분포</h3><span>Continuous Probability Distributions</span></div><p>균등분포 · 지수분포 · 정규분포와 표준화</p><span class="preparing">실습 준비 중</span></div>
+        </a></li>
+      </ul>
+    </section>
+    <section class="concept-group" aria-labelledby="group-2">
+      <div class="group-heading"><span class="group-number">03</span><div><h2 id="group-2">여러 랜덤변수와 표본</h2><p>두 변수의 관계와 반복 추출한 표본의 평균 살펴보기</p></div><span class="group-count">2개 단원</span></div>
+      <ul class="concept-grid">
+        <li class="concept-card"><a class="concept-card-link" href="joint.html">
+          <div class="concept-diagram algorithm-card-mark" aria-hidden="true"><svg viewBox="0 0 250 96"><text class="algorithm-big-o" x="125" y="49">P(X=x, Y=y)</text><text class="index" x="125" y="75">행과 열을 따라 확률 더하기</text></svg></div>
+          <div class="concept-body"><div class="concept-name"><h3>결합분포와 상관</h3><span>Joint Distributions and Correlation</span></div><p>결합·주변분포 · 조건부분포와 독립 · 공분산과 상관계수</p><span class="preparing">실습 준비 중</span></div>
+        </a></li>
+        <li class="concept-card"><a class="concept-card-link" href="samples.html">
+          <div class="concept-diagram algorithm-card-mark" aria-hidden="true"><svg viewBox="0 0 250 96"><text class="algorithm-big-o" x="125" y="49">▁ ▃ ▆ █ ▆ ▃ ▁</text><text class="index" x="125" y="75">여러 표본에서 얻은 평균의 분포</text></svg></div>
+          <div class="concept-body"><div class="concept-name"><h3>표본평균과 극한정리</h3><span>Sample Means and Limit Theorems</span></div><p>표본과 표본평균 · 큰 수의 법칙 · 중심극한정리</p><span class="preparing">실습 준비 중</span></div>
+        </a></li>
+      </ul>
+    </section>
+    <a class="back-link" href="../../index.html">← 다른 과목 둘러보기</a>
+  </main>
+</body>
+</html>

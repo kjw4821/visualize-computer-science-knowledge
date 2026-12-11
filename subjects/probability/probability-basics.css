@@ -1,0 +1,117 @@
+.probability-explanation {
+  margin-bottom: 1rem;
+  padding: .85rem 1rem;
+  background: #f7f1fc;
+  border: 1px solid #e5d6f0;
+  border-radius: 12px;
+}
+
+.probability-explanation p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.probability-practice .array-controls input[type="checkbox"] {
+  width: auto;
+  margin: 0 .25rem 0 0;
+}
+
+.probability-practice .array-controls input[type="range"] {
+  width: min(9rem, 100%);
+  accent-color: #654384;
+}
+
+.probability-blocks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(3rem, 1fr));
+  gap: .5rem;
+  max-width: 26rem;
+  margin: .75rem 0;
+}
+
+#coin-outcomes .probability-blocks {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 13rem;
+}
+
+.probability-block {
+  padding: .55rem .25rem;
+  border: 1px solid #d9c7ea;
+  border-radius: 12px;
+  background: #f8f2fc;
+  color: #654384;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+}
+
+button.probability-block { cursor: pointer; }
+
+.probability-operation {
+  width: min(100%, 22rem);
+  margin: .75rem 0;
+  table-layout: fixed;
+  color: #654384;
+  text-align: center;
+}
+
+.probability-operation th,
+.probability-operation td {
+  padding: .2rem;
+}
+
+.probability-operation .probability-block:not([hidden]) {
+  display: block;
+  max-width: 3.25rem;
+  margin: 0 auto;
+}
+
+.probability-block[aria-pressed="true"],
+.probability-block.is-selected {
+  border-color: #654384;
+  background: #654384;
+  color: white;
+}
+
+.probability-block.is-outside {
+  border-style: dashed;
+  background: #faf8fc;
+  color: #706578;
+}
+
+.probability-result {
+  color: #654384;
+  font-weight: 700;
+}
+
+.probability-chart {
+  display: block;
+  width: min(100%, 38rem);
+  color: #654384;
+  overflow: visible;
+}
+
+.probability-chart text { fill: currentColor; font-size: 12px; }
+
+.probability-chart path,
+#frequency-line {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+#frequency-line { stroke: currentColor; }
+#frequency-point { fill: currentColor; }
+.probability-axis { stroke: #cfbddb; }
+.probability-reference { stroke: #826698; stroke-dasharray: 5 4; }
+
+.probability-tree,
+.probability-tree ul {
+  list-style: none;
+  margin: .35rem 0;
+  padding-left: 1rem;
+  border-left: 1px solid #d9c7ea;
+}
+
+.probability-tree li { margin: .4rem 0; }
+.probability-tree strong, .probability-red { color: #654384; }
+.probability-red { font-weight: 700; }
