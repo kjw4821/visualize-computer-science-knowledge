@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>표본평균과 극한정리 · CS Knowledge</title>
   <link rel="stylesheet" href="../../shared/style.css">
+  <link rel="stylesheet" href="probability-basics.css">
+  <link rel="stylesheet" href="probability-distributions.css">
+  <link rel="stylesheet" href="probability-multiple.css">
   <script src="../../shared/algorithm-lesson.js" defer></script>
+  <script src="probability-samples.js" defer></script>
 </head>
 <body>
   <header><a class="brand" href="../../index.html">CS Knowledge</a></header>
@@ -18,7 +22,33 @@
       <button type="button" id="tab-2" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">중심극한정리</button>
     </div>
     <section id="lesson-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
-      <div class="array-concept"><h2 id="lesson-topic">표본과 표본평균</h2><p>실습 준비 중</p></div>
+      <h2 class="probability-topic" id="lesson-topic">표본과 표본평균</h2>
+      <section data-practice="0">
+        <div class="array-concept"><p>공정한 주사위를 서로 독립적으로 n번 던지면 크기 n인 표본을 얻어요. 표본평균은 관측값의 합을 n으로 나눈 값이에요</p></div>
+        <div class="array-controls distribution-controls"><label for="samples-size">표본 크기 n <select id="samples-size" data-size><option value="5">5</option><option value="1">1</option><option value="10">10</option><option value="20">20</option></select></label></div>
+        <div class="array-visual probability-multiple-card">
+          <div class="visual-heading"><h3>주사위 표본</h3><button class="reset-button" type="button" data-action>표본 뽑기</button></div>
+          <div class="distribution-visual"><div class="probability-blocks sample-blocks" data-dice></div></div>
+          <div class="probability-result" data-result aria-live="polite"></div>
+        </div>
+      </section>
+      <section data-practice="1" hidden>
+        <div class="array-concept"><p>독립적으로 같은 주사위를 반복해서 던지면, 추출 횟수가 늘어날수록 누적 평균이 모집단 평균 3.5에 가까워지는 경향을 볼 수 있어요</p></div>
+        <div class="array-visual probability-multiple-card">
+          <div class="visual-heading"><h3>추출 횟수에 따른 누적 평균</h3><button class="reset-button" type="button" data-action>200회 새로 추출</button></div>
+          <div class="distribution-visual"><figure class="distribution-figure" data-plot></figure></div>
+          <div class="probability-result" data-result aria-live="polite"></div>
+        </div>
+      </section>
+      <section data-practice="2" hidden>
+        <div class="array-concept"><p>크기 n인 독립 표본을 500번 새로 뽑고 각 표본평균을 기록해요. n이 커지면 평균의 분포는 3.5에 더 좁게 모이고 정규분포에 가까워져요</p></div>
+        <div class="array-controls distribution-controls"><label for="samples-size">표본 크기 n <select id="samples-size" data-size><option value="1">1</option><option value="5">5</option><option value="30">30</option></select></label></div>
+        <div class="array-visual probability-multiple-card">
+          <div class="visual-heading"><h3>500개 표본에서 얻은 평균의 분포</h3><button class="reset-button" type="button" data-action>500개 표본 다시 뽑기</button></div>
+          <div class="distribution-visual"><figure class="distribution-figure" data-plot></figure></div>
+          <div class="probability-result" data-result aria-live="polite"></div>
+        </div>
+      </section>
     </section>
     <a class="back-link" href="probability.html">← 확률과 랜덤변수 단원 목록</a>
   </main>

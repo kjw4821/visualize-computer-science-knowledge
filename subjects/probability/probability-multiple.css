@@ -1,0 +1,62 @@
+.probability-topic {
+  color: #654384;
+}
+
+.probability-multiple-card .visual-heading {
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.probability-multiple-card .probability-result {
+  padding-inline: 1rem;
+  font-weight: 700;
+}
+
+.joint-table th,
+.joint-table td {
+  min-width: 4rem;
+}
+
+.joint-table button {
+  width: 100%;
+  padding: .4rem .25rem;
+  border: 1px solid #e5d6f0;
+  border-radius: 8px;
+  background: #faf5ff;
+  color: #654384;
+  font: inherit;
+  cursor: pointer;
+}
+
+.joint-table .joint-highlight {
+  background: #eee2f7;
+}
+
+.joint-table button[aria-pressed="true"] {
+  background: #654384;
+  color: #fff;
+}
+
+.probability-fraction {
+  display: inline-grid;
+  text-align: center;
+  vertical-align: middle;
+  margin-inline: .2em;
+}
+
+.probability-fraction > :first-child {
+  border-bottom: 1px solid currentColor;
+  padding-inline: .2em;
+}
+
+.probability-multiple-card .sample-blocks {
+  grid-template-columns: repeat(auto-fit, minmax(2.5rem, 3.5rem));
+}
+
+.sample-chart {
+  overflow-x: auto;
+}
+
+.sample-chart svg {
+  min-width: 25rem;
+}

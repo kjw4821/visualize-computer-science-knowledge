@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>결합분포와 상관 · CS Knowledge</title>
   <link rel="stylesheet" href="../../shared/style.css">
+  <link rel="stylesheet" href="probability-basics.css">
+  <link rel="stylesheet" href="probability-distributions.css">
+  <link rel="stylesheet" href="probability-multiple.css">
   <script src="../../shared/algorithm-lesson.js" defer></script>
+  <script src="probability-joint.js" defer></script>
 </head>
 <body>
   <header><a class="brand" href="../../index.html">CS Knowledge</a></header>
@@ -18,7 +22,33 @@
       <button type="button" id="tab-2" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">공분산과 상관계수</button>
     </div>
     <section id="lesson-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
-      <div class="array-concept"><h2 id="lesson-topic">결합·주변분포</h2><p>실습 준비 중</p></div>
+      <h2 class="probability-topic" id="lesson-topic">결합·주변분포</h2>
+      <section data-practice="0">
+        <div class="array-concept"><p>같은 날 비가 왔는지(X), 버스가 지연됐는지(Y)를 각각 0(아니요)과 1(예)로 표시해요. 두 값이 동시에 나올 확률이 결합확률이고, 행과 열의 합은 각 변수의 주변확률이에요</p></div>
+        <div class="array-visual probability-multiple-card">
+          <div class="visual-heading"><h3>결합확률표</h3><button class="reset-button" type="button" data-action>↺ 초기화</button></div>
+          <div class="distribution-visual"><p>확률 칸이나 행·열 제목을 선택해 계산에 쓰이는 칸을 확인하세요</p><div class="distribution-table" data-table></div></div>
+          <div class="probability-result" data-result aria-live="polite"></div>
+        </div>
+      </section>
+      <section data-practice="1" hidden>
+        <div class="array-concept"><p>조건이 있는 행의 확률을 그 행의 합으로 나누면 조건부분포를 얻어요. 독립이면 어느 행을 고르든 Y의 분포가 주변분포와 같아요</p></div>
+        <div class="array-controls distribution-controls"><label for="joint-example">예시 <select id="joint-example" data-example><option value="dependent">종속</option><option value="independent">독립</option></select></label><label for="joint-given">조건 <select id="joint-given" data-given><option value="1">X = 1 (비가 옴)</option><option value="0">X = 0 (비가 오지 않음)</option></select></label></div>
+        <div class="array-visual probability-multiple-card">
+          <div class="visual-heading"><h3>조건부분포 비교</h3><button class="reset-button" type="button" data-action>↺ 초기화</button></div>
+          <div class="distribution-visual"><div class="distribution-table" data-table></div></div>
+          <div class="probability-result" data-result aria-live="polite"></div>
+        </div>
+      </section>
+      <section data-practice="2" hidden>
+        <div class="array-concept"><p>두 값이 각각의 평균보다 같은 방향에 있으면 편차의 곱이 양수예요. 이 곱의 기댓값이 공분산이고, 두 표준편차의 곱으로 나누면 상관계수를 얻어요. 일반적으로 상관계수가 0이어도 종속일 수 있어요</p></div>
+        <div class="array-controls distribution-controls"><label for="joint-relation">관계 <select id="joint-relation" data-relation><option value="positive">양의 상관</option><option value="zero">상관계수 0</option><option value="negative">음의 상관</option></select></label></div>
+        <div class="array-visual probability-multiple-card">
+          <div class="visual-heading"><h3>확률과 평균 기준선</h3><button class="reset-button" type="button" data-action>↺ 초기화</button></div>
+          <div class="distribution-visual"><div class="distribution-pair"><figure class="distribution-figure" data-plot></figure><div class="distribution-table" data-table></div></div></div>
+          <div class="probability-result" data-result aria-live="polite"></div>
+        </div>
+      </section>
     </section>
     <a class="back-link" href="probability.html">← 확률과 랜덤변수 단원 목록</a>
   </main>
