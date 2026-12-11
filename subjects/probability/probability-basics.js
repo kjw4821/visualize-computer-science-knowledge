@@ -12,14 +12,18 @@
   const get = id => document.getElementById(id);
 
   function mount(description, title, controls, visual, update, reset) {
+    const controlGroup = controls ? `<div class="array-controls">${controls}</div>` : '';
     const section = document.createElement('div');
     section.hidden = Boolean(panel.querySelector('.probability-practice'));
     section.className = 'probability-practice';
     section.innerHTML = `
       <div class="array-concept probability-explanation"><p>${description}</p></div>
-      ${controls ? '<div class="array-controls">' + controls + '</div>' : ''}
+      ${reset ? controlGroup : ''}
       <div class="array-visual">
-        <div class="visual-heading"><h3>${title}</h3><button type="button" class="reset-button">초기화</button></div>
+        <div class="visual-heading">
+          <h3>${title}</h3>
+          ${reset ? '<button type="button" class="reset-button">초기화</button>' : controlGroup}
+        </div>
         ${visual}
         <p class="probability-result" role="status"></p>
       </div>`;
@@ -27,7 +31,7 @@
     const result = section.querySelector('[role="status"]');
     const render = () => { result.textContent = update(); };
     section.addEventListener('input', render);
-    section.querySelector('.reset-button').addEventListener('click', () => {
+    section.querySelector('.visual-heading .reset-button')?.addEventListener('click', () => {
       reset();
       render();
     });
@@ -178,8 +182,7 @@
         return conditioned
           ? '조건을 만족하는 눈 {4, 5, 6} 중 짝수 {4, 6} · P(A | B) = (2/6) ÷ (3/6) = 2/3'
           : '전체 눈 6개 중 짝수 {2, 4, 6} · P(A) = 3/6 = 1/2';
-      },
-      () => { get('condition-enabled').checked = false; }
+      }
     ).section;
   }
 
@@ -197,22 +200,21 @@
         return independent
           ? 'P(A | B) = 1/2 = P(A) · P(A ∩ B) = 1/2 × 1/2 = 1/4 · 독립'
           : 'P(A | B) = 1, P(A) = 1/2 · P(A ∩ B) = 1/4 × 1 = 1/4 · 종속';
-      },
-      () => { get('coin-event').value = 'second'; }
+      }
     ).section;
   }
 
   function bayes() {
     const inputs = [
       { id: 'box-a', label: '상자 A 선택', value: 60 },
-      { id: 'red-a', label: 'A에서 빨강', value: 25 },
+      { id: 'red-a', label: 'A에서 빨강', value: 30 },
       { id: 'red-b', label: 'B에서 빨강', value: 50 }
     ];
     return mount(
       '전확률 정리는 빨간 공이 나오는 두 경로의 확률을 합산 · 베이즈 정리는 빨간 공이 나왔다는 조건에서 상자 A를 골랐을 확률을 계산',
       '상자 선택에서 공의 색까지',
       inputs.map(({ id, label, value }) =>
-        `<label for="${id}">${label} <output id="${id}-value" for="${id}"></output></label><input id="${id}" type="range" min="0" max="100" value="${value}">`
+        `<label for="${id}">${label} <output id="${id}-value" for="${id}"></output></label><input id="${id}" type="range" min="0" max="100" step="10" value="${value}">`
       ).join(''),
       '<div id="box-tree"></div>',
       () => {

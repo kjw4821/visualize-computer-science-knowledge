@@ -11,9 +11,32 @@
   white-space: pre-line;
 }
 
-.probability-practice .array-controls input[type="checkbox"] {
-  width: auto;
-  margin: 0 .25rem 0 0;
+.probability-practice .visual-heading:has(.array-controls) {
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.probability-practice .visual-heading .array-controls {
+  gap: .5rem;
+  margin-left: auto;
+  padding: 0;
+}
+
+.array-controls label:has(#condition-enabled) {
+  gap: 7px;
+  font-size: 15px;
+  color: #654384;
+  cursor: pointer;
+}
+
+#condition-enabled {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  accent-color: #654384;
+  cursor: pointer;
 }
 
 .probability-practice .array-controls input[type="range"] {
@@ -79,6 +102,16 @@ button.probability-block { cursor: pointer; }
   color: #706578;
 }
 
+#conditional-faces .probability-block.is-outside {
+  border-style: solid;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 5px,
+    rgb(101 67 132 / 24%) 5px 8px
+  );
+  color: #554263;
+}
+
 .probability-result {
   color: #654384;
   font-weight: 700;
@@ -104,7 +137,15 @@ button.probability-block { cursor: pointer; }
 .probability-axis { stroke: #cfbddb; }
 .probability-reference { stroke: #826698; stroke-dasharray: 5 4; }
 
-.probability-tree,
+.probability-tree {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.5rem, 3vw, 1.5rem);
+  list-style: none;
+  margin: .35rem 0;
+  padding: 0;
+}
+
 .probability-tree ul {
   list-style: none;
   margin: .35rem 0;
