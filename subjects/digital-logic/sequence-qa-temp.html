@@ -1,0 +1,128 @@
+<meta charset="utf-8"><title>Sequence QA</title><pre id="log"></pre><iframe width="390" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;&lt;script&gt;window.onerror=m=&gt;parent.document.getElementById(&quot;log&quot;).textContent+=m+&quot; ERROR &quot;;&lt;/script&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;래치와 플립플롭 · CS Knowledge&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;../../shared/style.css&quot;&gt;
+  &lt;script src=&quot;../../shared/algorithm-lesson.js&quot; defer&gt;&lt;/script&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;logic.css&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;combination.css&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;sequence.css&quot;&gt;
+  &lt;script src=&quot;../../shared/step-player.js&quot; defer&gt;&lt;/script&gt;
+  &lt;script src=&quot;logic.js&quot; defer&gt;&lt;/script&gt;
+  &lt;script src=&quot;combination.js&quot; defer&gt;&lt;/script&gt;
+  &lt;script src=&quot;sequence.js&quot; defer&gt;&lt;/script&gt;
+  &lt;script src=&quot;flip-flops.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;&lt;a class=&quot;brand&quot; href=&quot;../../index.html&quot;&gt;CS Knowledge&lt;/a&gt;&lt;/header&gt;
+  &lt;main class=&quot;structures-page array-page algorithm-lesson-page&quot;&gt;
+    &lt;nav class=&quot;breadcrumb&quot; aria-label=&quot;현재 위치&quot;&gt;&lt;a href=&quot;../../index.html&quot;&gt;과목 목록&lt;/a&gt;&lt;span aria-hidden=&quot;true&quot;&gt;/&lt;/span&gt;&lt;a href=&quot;digital-logic.html&quot;&gt;디지털 논리와 회로&lt;/a&gt;&lt;span aria-hidden=&quot;true&quot;&gt;/&lt;/span&gt;&lt;span aria-current=&quot;page&quot;&gt;래치와 플립플롭&lt;/span&gt;&lt;/nav&gt;
+    &lt;div class=&quot;subject-intro&quot;&gt;&lt;p class=&quot;subject-label&quot;&gt;DIGITAL LOGIC / LATCHES AND FLIP-FLOPS&lt;/p&gt;&lt;h1&gt;래치와 플립플롭 &lt;span class=&quot;english-title&quot;&gt;Latches and Flip-Flops&lt;/span&gt;&lt;/h1&gt;&lt;/div&gt;
+    &lt;div class=&quot;array-tabs&quot; role=&quot;tablist&quot; aria-label=&quot;래치와 플립플롭 학습 주제&quot;&gt;
+      &lt;button type=&quot;button&quot; id=&quot;tab-0&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; aria-controls=&quot;lesson-panel&quot; tabindex=&quot;0&quot;&gt;SR 래치와 D 래치&lt;/button&gt;
+      &lt;button type=&quot;button&quot; id=&quot;tab-1&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;lesson-panel&quot; tabindex=&quot;-1&quot;&gt;클록과 D 플립플롭&lt;/button&gt;
+      &lt;button type=&quot;button&quot; id=&quot;tab-2&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;lesson-panel&quot; tabindex=&quot;-1&quot;&gt;JK·T 플립플롭&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;section id=&quot;lesson-panel&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab-0&quot; tabindex=&quot;0&quot;&gt;
+      &lt;div class=&quot;array-concept&quot;&gt;&lt;h2 id=&quot;lesson-topic&quot;&gt;SR 래치와 D 래치&lt;/h2&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;a class=&quot;back-link&quot; href=&quot;digital-logic.html&quot;&gt;← 디지털 논리와 회로 단원 목록&lt;/a&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe><iframe width="390" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;&lt;script&gt;window.onerror=m=&gt;parent.document.getElementById(&quot;log&quot;).textContent+=m+&quot; ERROR &quot;;&lt;/script&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;레지스터와 카운터 · CS Knowledge&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;../../shared/style.css&quot;&gt;
+  &lt;script src=&quot;../../shared/algorithm-lesson.js&quot; defer&gt;&lt;/script&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;logic.css&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;combination.css&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;sequence.css&quot;&gt;
+  &lt;script src=&quot;../../shared/step-player.js&quot; defer&gt;&lt;/script&gt;
+  &lt;script src=&quot;logic.js&quot; defer&gt;&lt;/script&gt;
+  &lt;script src=&quot;combination.js&quot; defer&gt;&lt;/script&gt;
+  &lt;script src=&quot;sequence.js&quot; defer&gt;&lt;/script&gt;
+  &lt;script src=&quot;registers.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;&lt;a class=&quot;brand&quot; href=&quot;../../index.html&quot;&gt;CS Knowledge&lt;/a&gt;&lt;/header&gt;
+  &lt;main class=&quot;structures-page array-page algorithm-lesson-page&quot;&gt;
+    &lt;nav class=&quot;breadcrumb&quot; aria-label=&quot;현재 위치&quot;&gt;&lt;a href=&quot;../../index.html&quot;&gt;과목 목록&lt;/a&gt;&lt;span aria-hidden=&quot;true&quot;&gt;/&lt;/span&gt;&lt;a href=&quot;digital-logic.html&quot;&gt;디지털 논리와 회로&lt;/a&gt;&lt;span aria-hidden=&quot;true&quot;&gt;/&lt;/span&gt;&lt;span aria-current=&quot;page&quot;&gt;레지스터와 카운터&lt;/span&gt;&lt;/nav&gt;
+    &lt;div class=&quot;subject-intro&quot;&gt;&lt;p class=&quot;subject-label&quot;&gt;DIGITAL LOGIC / REGISTERS AND COUNTERS&lt;/p&gt;&lt;h1&gt;레지스터와 카운터 &lt;span class=&quot;english-title&quot;&gt;Registers and Counters&lt;/span&gt;&lt;/h1&gt;&lt;/div&gt;
+    &lt;div class=&quot;array-tabs&quot; role=&quot;tablist&quot; aria-label=&quot;레지스터와 카운터 학습 주제&quot;&gt;
+      &lt;button type=&quot;button&quot; id=&quot;tab-0&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; aria-controls=&quot;lesson-panel&quot; tabindex=&quot;0&quot;&gt;레지스터&lt;/button&gt;
+      &lt;button type=&quot;button&quot; id=&quot;tab-1&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;lesson-panel&quot; tabindex=&quot;-1&quot;&gt;시프트 레지스터&lt;/button&gt;
+      &lt;button type=&quot;button&quot; id=&quot;tab-2&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;lesson-panel&quot; tabindex=&quot;-1&quot;&gt;동기식·비동기식 카운터&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;section id=&quot;lesson-panel&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab-0&quot; tabindex=&quot;0&quot;&gt;
+      &lt;div class=&quot;array-concept&quot;&gt;&lt;h2 id=&quot;lesson-topic&quot;&gt;레지스터&lt;/h2&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;a class=&quot;back-link&quot; href=&quot;digital-logic.html&quot;&gt;← 디지털 논리와 회로 단원 목록&lt;/a&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe><iframe width="390" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;&lt;script&gt;window.onerror=m=&gt;parent.document.getElementById(&quot;log&quot;).textContent+=m+&quot; ERROR &quot;;&lt;/script&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;유한 상태 기계 · CS Knowledge&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;../../shared/style.css&quot;&gt;
+  &lt;script src=&quot;../../shared/algorithm-lesson.js&quot; defer&gt;&lt;/script&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;logic.css&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;combination.css&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;sequence.css&quot;&gt;
+  &lt;script src=&quot;../../shared/step-player.js&quot; defer&gt;&lt;/script&gt;
+  &lt;script src=&quot;logic.js&quot; defer&gt;&lt;/script&gt;
+  &lt;script src=&quot;combination.js&quot; defer&gt;&lt;/script&gt;
+  &lt;script src=&quot;sequence.js&quot; defer&gt;&lt;/script&gt;
+  &lt;script src=&quot;fsm.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;&lt;a class=&quot;brand&quot; href=&quot;../../index.html&quot;&gt;CS Knowledge&lt;/a&gt;&lt;/header&gt;
+  &lt;main class=&quot;structures-page array-page algorithm-lesson-page&quot;&gt;
+    &lt;nav class=&quot;breadcrumb&quot; aria-label=&quot;현재 위치&quot;&gt;&lt;a href=&quot;../../index.html&quot;&gt;과목 목록&lt;/a&gt;&lt;span aria-hidden=&quot;true&quot;&gt;/&lt;/span&gt;&lt;a href=&quot;digital-logic.html&quot;&gt;디지털 논리와 회로&lt;/a&gt;&lt;span aria-hidden=&quot;true&quot;&gt;/&lt;/span&gt;&lt;span aria-current=&quot;page&quot;&gt;유한 상태 기계&lt;/span&gt;&lt;/nav&gt;
+    &lt;div class=&quot;subject-intro&quot;&gt;&lt;p class=&quot;subject-label&quot;&gt;DIGITAL LOGIC / FINITE STATE MACHINES&lt;/p&gt;&lt;h1&gt;유한 상태 기계 &lt;span class=&quot;english-title&quot;&gt;Finite State Machines&lt;/span&gt;&lt;/h1&gt;&lt;/div&gt;
+    &lt;div class=&quot;array-tabs&quot; role=&quot;tablist&quot; aria-label=&quot;유한 상태 기계 학습 주제&quot;&gt;
+      &lt;button type=&quot;button&quot; id=&quot;tab-0&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; aria-controls=&quot;lesson-panel&quot; tabindex=&quot;0&quot;&gt;상태도와 상태표&lt;/button&gt;
+      &lt;button type=&quot;button&quot; id=&quot;tab-1&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;lesson-panel&quot; tabindex=&quot;-1&quot;&gt;무어와 밀리 모델&lt;/button&gt;
+      &lt;button type=&quot;button&quot; id=&quot;tab-2&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;lesson-panel&quot; tabindex=&quot;-1&quot;&gt;순서 검출기&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;section id=&quot;lesson-panel&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab-0&quot; tabindex=&quot;0&quot;&gt;
+      &lt;div class=&quot;array-concept&quot;&gt;&lt;h2 id=&quot;lesson-topic&quot;&gt;상태도와 상태표&lt;/h2&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;a class=&quot;back-link&quot; href=&quot;digital-logic.html&quot;&gt;← 디지털 논리와 회로 단원 목록&lt;/a&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe><script>
+window.onload=()=>{
+const log=document.querySelector('pre');
+try{
+for(const iframe of document.querySelectorAll('iframe')){
+ const d=iframe.contentDocument;
+ for(let i=0;i<3;i++){
+ d.querySelector('#tab-'+i).click();
+ const root=d.querySelector('.digital:not([hidden])');
+ const q=s=>root.querySelector(s);
+ if(!q('.board').textContent.trim())throw Error('no content');
+ q('.reset-button').click();
+ if(q('[data-id=auto]')){
+ q('[data-id=auto]').click();
+ q('[data-id=next]').click();
+ q('.array-controls input[type=checkbox]:enabled')?.click();
+ for(let k=0;k<50&&!q('[data-id=next]').disabled;k++)q('[data-id=next]').click();
+ if(q('[data-id=mode]').textContent!=='완료')throw Error('not complete');
+ q('[data-id=prev]').click();q('.reset-button').click();
+ }else{q('[name=S]').click();q('[name=R]').click();q('[data-action=release]').click()}
+ log.textContent+=d.querySelector('#lesson-topic').textContent+' '+d.body.scrollWidth+' OK\n';
+ }
+}
+log.textContent+='DONE'
+}catch(e){log.textContent+=e.message}
+}</script>
