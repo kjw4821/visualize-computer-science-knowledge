@@ -49,7 +49,7 @@ npm start
 ## Render 배포
 
 1. Turso에서 데이터베이스를 만들고 데이터베이스 URL과 쓰기 권한이 있는 인증 토큰을 준비합니다.
-2. Render에서 이 저장소의 `render.yaml`을 사용하는 Blueprint를 생성합니다. `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `TEST_PASSWORD`, `ADMIN_PASSWORD`를 등록합니다. 두 배포용 비밀번호는 각각 다른 12~256자 값으로 설정합니다.
+2. Render에서 이 저장소의 `render.yaml`을 사용하는 Blueprint를 생성합니다. `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `TEST_PASSWORD`, `ADMIN_PASSWORD`를 등록합니다. 두 배포용 비밀번호는 각각 다른 5~256자 값으로 설정합니다.
 3. 배포 URL에서 `test`로 로그인해 단원 하나를 완료하고 단원 목록에서 완료 표시를 확인합니다. `admin`의 **관리자 학습 기록**에서 해당 계정의 완료 단원 수를 확인합니다.
 
 ## 정적 학습 화면과 코드 구성

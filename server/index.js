@@ -240,9 +240,9 @@ async function main() {
     { username: 'admin', role: 'admin', password: process.env.ADMIN_PASSWORD || (localPracticePassword ? 'admin' : '') },
   ];
   const protectedCredentials = localPracticePassword ? credentials.slice(0, 1) : credentials;
-  if (protectedCredentials.some(({ password }) => password.length < 12 || password.length > 256) ||
+  if (protectedCredentials.some(({ password }) => password.length < 5 || password.length > 256) ||
       credentials[0].password === credentials[1].password) {
-    throw new Error('Set distinct TEST_PASSWORD and ADMIN_PASSWORD values of 12–256 characters.');
+    throw new Error('Set distinct TEST_PASSWORD and ADMIN_PASSWORD values of 5–256 characters.');
   }
   if (production && (!url || !process.env.TURSO_AUTH_TOKEN)) {
     throw new Error('Set TURSO_DATABASE_URL and TURSO_AUTH_TOKEN for production.');
