@@ -51,9 +51,8 @@ function connectTurso(databaseUrl, token, request = fetch) {
         }
         endpoint = next;
       }
-      if (!close && !baton) throw new Error('Turso did not retain the transaction connection.');
       if (payload.results.length !== requests.length) throw new Error('Incomplete Turso response.');
-      return payload.results.flatMap(({ type, error, response: item }, index) => {
+      const results = payload.results.flatMap(({ type, error, response: item }, index) => {
         if (type === 'error') {
           // SQL templates contain no bound values or credentials.
           const operation = statements[index]?.[0].trim().split(/\s+/).slice(0, 5).join(' ') ?? 'close';
@@ -63,6 +62,8 @@ function connectTurso(databaseUrl, token, request = fetch) {
         }
         return item.type === 'execute' ? [decode(item.result)] : [];
       });
+      if (!close && !baton) throw new Error('Turso did not retain the transaction connection.');
+      return results;
     };
   }
 
