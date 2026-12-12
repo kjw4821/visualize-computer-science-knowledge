@@ -62,7 +62,10 @@ function connectTurso(databaseUrl, token, request = fetch) {
         }
         return item.type === 'execute' ? [decode(item.result)] : [];
       });
-      if (!close && !baton) throw new Error('Turso did not retain the transaction connection.');
+      if (!close && !baton) {
+        const operations = statements.map(([sql]) => sql.trim().split(/\s+/).slice(0, 5).join(' '));
+        throw new Error(`Turso did not retain the transaction connection after ${operations.join(', ')}.`);
+      }
       return results;
     };
   }
@@ -72,9 +75,10 @@ function connectTurso(databaseUrl, token, request = fetch) {
     async transaction(work) {
       const execute = connection();
       try {
-        const [{ rows: [settings] }] = await execute([['PRAGMA foreign_keys']], false);
+        const [{ rows: [settings] }] = await execute([
+          ['PRAGMA foreign_keys'], ['BEGIN IMMEDIATE'],
+        ], false);
         if (settings?.foreign_keys !== 1) throw new Error('Turso foreign key checks are disabled.');
-        await execute([['BEGIN IMMEDIATE']], false);
         const result = await work(async (statements) => {
           const results = [];
           for (let offset = 0; offset < statements.length; offset += 100) {
