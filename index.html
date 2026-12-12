@@ -7,24 +7,334 @@
   <title>CS Knowledge</title>
   <link rel="stylesheet" href="shared/style.css">
   <script src="app.js" defer></script>
+
+  <style>
+    .subjects :is(a, button) {
+      gap: clamp(8px, 1.5vw, 18px);
+      padding-inline: clamp(12px, 2vw, 24px);
+      word-break: keep-all;
+    }
+
+    .subjects .arrow {
+      margin-left: 0;
+    }
+
+    .subject-art {
+      margin-left: auto;
+      width: clamp(54px, 8vw, 82px);
+      flex: none;
+    }
+
+    .subject-art .lit {
+      fill: currentColor;
+      fill-opacity: .24;
+    }
+
+    /* 반응형 화면 */
+    @media (min-width: 641px) and (max-width: 760px) {
+      .subjects :is(a, button) {
+        gap: 8px;
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .subjects :is(a, button) {
+        font-size: 14px;
+        padding-inline: 8px;
+        gap: 6px;
+      }
+
+      .subject-art {
+        width: 44px;
+      }
+    }
+
+    /* 과목별 아이콘 애니메이션 */
+    @media (prefers-reduced-motion: no-preference) {
+      .subject-art .lit,
+      .subject-art rect {
+        transition:
+          fill-opacity .4s,
+          transform .45s ease-in-out;
+      }
+
+      .subjects :is(a, button):is(:hover, :focus-visible) .lit {
+        fill-opacity: .72;
+      }
+
+      .subjects :is(a, button):is(:hover, :focus-visible) rect {
+        transform: translateX(var(--shift, 0px));
+      }
+
+      .subjects :is(a, button):is(:hover, :focus-visible) .signal {
+        stroke-dasharray: 1;
+        animation: trace .6s ease-out;
+      }
+
+      @keyframes trace {
+        from {
+          stroke-dashoffset: 1;
+        }
+
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <header><a class="brand" href="index.html">CS Knowledge</a></header>
+  <header>
+    <a class="brand" href="index.html">CS Knowledge</a>
+  </header>
+
   <main>
     <h1>과목 목록</h1>
+
     <ul class="subjects" aria-label="학습 과목">
-      <li><a href="subjects/data-structures/data-structures.html"><span class="number">01</span><span>자료구조</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li><a href="subjects/algorithms/algorithms.html"><span class="number">02</span><span>알고리즘</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li><a href="subjects/discrete-math/discrete-math.html"><span class="number">03</span><span>이산수학</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li><a href="subjects/probability/probability.html"><span class="number">04</span><span>확률과 랜덤변수</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li><a href="subjects/unix/unix.html"><span class="number">05</span><span>유닉스시스템</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li><button data-subject="디지털 논리와 회로"><span class="number">06</span><span>디지털 논리와 회로</span><span class="arrow" aria-hidden="true">↗</span></button></li>
+
+      <!-- 01. 자료구조 - 이진 트리 -->
+      <li>
+        <a href="subjects/data-structures/data-structures.html">
+          <span class="number">01</span>
+          <span>자료구조</span>
+
+          <svg
+            class="subject-art"
+            aria-hidden="true"
+            viewBox="0 0 80 56"
+            color="#209776"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <path d="M40 12V24H19V38M40 24H61V38"/>
+
+            <circle
+              cx="40" cy="12" r="8"
+              fill="currentColor"/>
+
+            <circle
+              class="lit"
+              cx="19" cy="42" r="8"/>
+
+            <circle
+              class="lit"
+              cx="61" cy="42" r="8"/>
+          </svg>
+
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+
+      <!-- 02. 알고리즘 - 정렬 알고리즘 -->
+      <li>
+        <a href="subjects/algorithms/algorithms.html">
+          <span class="number">02</span>
+          <span>알고리즘</span>
+
+          <svg
+            class="subject-art"
+            aria-hidden="true"
+            viewBox="0 0 80 56"
+            color="#477ade"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <g fill="currentColor" stroke="none">
+              <rect
+                x="10" y="16"
+                width="12" height="32"
+                rx="3"
+                opacity="0.8571428571428572"
+                style="--shift:32px"/>
+
+              <rect
+                x="26" y="36"
+                width="12" height="12"
+                rx="3"
+                opacity="0.5714285714285714"
+                style="--shift:-16px"/>
+
+              <rect
+                x="42" y="6"
+                width="12" height="42"
+                rx="3"
+                opacity="1.0"
+                style="--shift:16px"/>
+
+              <rect
+                x="58" y="26"
+                width="12" height="22"
+                rx="3"
+                opacity="0.7142857142857143"
+                style="--shift:-32px"/>
+            </g>
+          </svg>
+
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+
+      <!-- 03. 이산수학 - 벤다이어그램 -->
+      <li>
+        <a href="subjects/discrete-math/discrete-math.html">
+          <span class="number">03</span>
+          <span>이산수학</span>
+
+          <svg
+            class="subject-art"
+            aria-hidden="true"
+            viewBox="0 0 80 56"
+            color="#8956cd"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <g fill="currentColor" fill-opacity=".14">
+              <circle cx="29" cy="28" r="20"/>
+              <circle cx="51" cy="28" r="20"/>
+            </g>
+
+            <path
+              class="lit"
+              d="M40 11.3
+                 a20 20 0 0 1 0 33.4
+                 20 20 0 0 1 0-33.4Z"/>
+          </svg>
+
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+
+      <!-- 04. 확률과 랜덤변수 - 정규분포 -->
+      <li>
+        <a href="subjects/probability/probability.html">
+          <span class="number">04</span>
+          <span>확률과 랜덤변수</span>
+
+          <svg
+            class="subject-art"
+            aria-hidden="true"
+            viewBox="0 0 80 56"
+            color="#df8028"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <path
+              class="lit"
+              d="M6 46C29 46 26 8 40 8S51 46 74 46Z"/>
+
+            <path
+              stroke-dasharray="3 4"
+              d="M40 9V46"/>
+          </svg>
+
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+
+      <!-- 05. 유닉스시스템 - 터미널 -->
+      <li>
+        <a href="subjects/unix/unix.html">
+          <span class="number">05</span>
+          <span>유닉스시스템</span>
+
+          <svg
+            class="subject-art"
+            aria-hidden="true"
+            viewBox="0 0 80 56"
+            color="#098caa"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <rect
+              x="8" y="6"
+              width="64" height="44"
+              rx="6"
+              fill="currentColor"
+              fill-opacity=".09"/>
+
+            <path
+              d="M9 17H71
+                 M16 12H17
+                 M23 12H24
+                 M19 26L26 33L19 40"/>
+
+            <path
+              class="signal"
+              pathLength="1"
+              d="M33 39H42M47 39H56"/>
+          </svg>
+
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+
+      <!-- 06. 디지털 논리와 회로 - AND 게이트 -->
+      <li>
+        <button data-subject="디지털 논리와 회로">
+          <span class="number">06</span>
+          <span>디지털 논리와 회로</span>
+
+          <svg
+            class="subject-art"
+            aria-hidden="true"
+            viewBox="0 0 80 56"
+            color="#b58817"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <path
+              class="signal"
+              pathLength="1"
+              d="M5 16H24M5 40H24M54 28H75"/>
+
+            <path
+              class="lit"
+              d="M24 10H36a18 18 0 0 1 0 36H24Z"/>
+
+            <circle cx="5" cy="16" r="3"/>
+            <circle cx="5" cy="40" r="3"/>
+            <circle cx="75" cy="28" r="3"/>
+          </svg>
+
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+      </li>
+
     </ul>
   </main>
-  <dialog aria-labelledby="subject-title" aria-describedby="subject-message">
+
+  <!-- 준비 중인 과목 안내 -->
+  <dialog
+    aria-labelledby="subject-title"
+    aria-describedby="subject-message">
+
     <h2 id="subject-title"></h2>
     <p id="subject-message">학습 페이지를 준비 중입니다.</p>
-    <form method="dialog"><button class="close">닫기</button></form>
+
+    <form method="dialog">
+      <button class="close">닫기</button>
+    </form>
   </dialog>
 </body>
 </html>
