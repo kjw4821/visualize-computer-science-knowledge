@@ -1,0 +1,22 @@
+.digital .network { overflow-x:auto; padding:12px 0; }
+.digital .network .route { stroke:#714594; stroke-width:7; fill:none; }
+.digital .network .current { fill:#e6d6fb; stroke:#654384; stroke-width:3; }
+.digital .network .wire { stroke-width:3; }
+.digital .combo { grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); }
+.digital .combo td,.digital .combo th { padding:8px; }
+.digital .combo .diagram svg { min-width:380px; }
+.digital .combo .diagram { max-height:460px; }
+.digital .combo .network { min-width:0; }
+.digital .network svg { max-width:100%; }
+@media (max-width:900px) {
+  .digital .combo { grid-template-columns:minmax(0,1fr); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .digital .network .gate { transition:fill .35s,stroke .35s; }
+}
+
+.digital .ripple .network { direction:rtl; }
+.digital .ripple svg { direction:ltr; }
+@media (min-width:900px) {
+  .digital .ripple svg { min-width:0 !important; }
+}

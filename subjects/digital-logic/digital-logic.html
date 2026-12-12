@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>디지털 논리와 회로 · CS Knowledge</title>
+  <link rel="stylesheet" href="../../shared/style.css">
+</head>
+<body>
+  <header><a class="brand" href="../../index.html">CS Knowledge</a></header>
+  <main class="structures-page algorithms-page">
+    <nav class="breadcrumb" aria-label="현재 위치"><a href="../../index.html">과목 목록</a><span aria-hidden="true">/</span><span aria-current="page">디지털 논리와 회로</span></nav>
+    <div class="subject-intro"><p class="subject-label">DIGITAL LOGIC AND CIRCUITS</p><h1>디지털 논리와 회로</h1><p>0과 1을 표현하는 방법부터 데이터를 계산하고 기억하는 회로까지 학습</p></div>
+    <aside class="learning-path" aria-label="권장 학습 순서"><strong>권장 학습 순서</strong><ol><li>수의 표현</li><li>논리 게이트</li><li>부울 대수와 간소화</li><li>산술 회로</li><li>데이터 선택과 변환</li><li>래치와 플립플롭</li><li>레지스터와 카운터</li><li>유한 상태 기계</li></ol></aside>
+    <section class="concept-group" aria-labelledby="group-1">
+      <div class="group-heading"><span class="group-number">01</span><div><h2 id="group-1">디지털 기초</h2><p>수를 비트로 표현하고 논리식과 게이트의 관계 이해하기</p></div><span class="group-count">3개 단원</span></div>
+      <ul class="concept-grid">
+        <li class="concept-card"><a class="concept-card-link" href="numbers.html">
+          <div class="concept-diagram algorithm-card-mark" aria-hidden="true">
+            <svg viewBox="0 0 250 96"><text class="algorithm-big-o" style="font-size:26px" x="125" y="57">1011₂ = 11₁₀</text></svg>
+          </div>
+          <div class="concept-body"><div class="concept-name"><h3>수의 표현</h3><span>Number Systems</span></div>
+            <p>진법 변환 · 부호와 2의 보수 · 이진 덧셈과 오버플로</p><span class="preparing lesson-ready">학습하기 →</span>
+          </div>
+        </a></li>
+        <li class="concept-card"><a class="concept-card-link" href="gates.html">
+          <div class="concept-diagram algorithm-card-mark" aria-hidden="true">
+            <svg viewBox="0 0 250 96"><path d="M46 34H92M46 62H92M92 20H129A28 28 0 0 1 129 76H92ZM157 48H204" fill="none" stroke="#8965b8" stroke-width="3"/></svg>
+          </div>
+          <div class="concept-body"><div class="concept-name"><h3>논리 게이트</h3><span>Logic Gates</span></div>
+            <p>AND·OR·NOT · NAND·NOR · XOR·XNOR</p><span class="preparing lesson-ready">학습하기 →</span>
+          </div>
+        </a></li>
+        <li class="concept-card"><a class="concept-card-link" href="boolean.html">
+          <div class="concept-diagram algorithm-card-mark" aria-hidden="true">
+            <svg viewBox="0 0 250 96"><text class="algorithm-big-o" style="font-size:26px" x="125" y="57">AB + AB′ = A</text></svg>
+          </div>
+          <div class="concept-body"><div class="concept-name"><h3>부울 대수와 간소화</h3><span>Boolean Algebra</span></div>
+            <p>부울 법칙과 드모르간 법칙 · 최소항과 최대항 · 카르노 맵</p><span class="preparing lesson-ready">학습하기 →</span>
+          </div>
+        </a></li>
+      </ul>
+    </section>
+    <section class="concept-group" aria-labelledby="group-2">
+      <div class="group-heading"><span class="group-number">02</span><div><h2 id="group-2">조합 논리 회로</h2><p>현재 입력으로 연산 결과를 구하고 데이터의 경로 선택하기</p></div><span class="group-count">2개 단원</span></div>
+      <ul class="concept-grid">
+        <li class="concept-card"><a class="concept-card-link" href="arithmetic.html">
+          <div class="concept-diagram algorithm-card-mark" aria-hidden="true">
+            <svg viewBox="0 0 250 96"><text class="algorithm-big-o" style="font-size:26px" x="125" y="57">1 + 1 = 10₂</text></svg>
+          </div>
+          <div class="concept-body"><div class="concept-name"><h3>산술 회로</h3><span>Arithmetic Circuits</span></div>
+            <p>반가산기 · 전가산기 · 병렬 가감산기</p><span class="preparing lesson-ready">학습하기 →</span>
+          </div>
+        </a></li>
+        <li class="concept-card"><a class="concept-card-link" href="routing.html">
+          <div class="concept-diagram algorithm-card-mark" aria-hidden="true">
+            <svg viewBox="0 0 250 96"><path d="M44 32H90M44 64H90M90 12L160 28V68L90 84ZM160 48H206M125 76V94" fill="none" stroke="#8965b8" stroke-width="3"/><text x="124" y="53">MUX</text></svg>
+          </div>
+          <div class="concept-body"><div class="concept-name"><h3>데이터 선택과 변환</h3><span>Data Selection and Conversion</span></div>
+            <p>멀티플렉서 · 디멀티플렉서 · 인코더와 디코더</p><span class="preparing lesson-ready">학습하기 →</span>
+          </div>
+        </a></li>
+      </ul>
+    </section>
+    <section class="concept-group" aria-labelledby="group-3">
+      <div class="group-heading"><span class="group-number">03</span><div><h2 id="group-3">순차 논리 회로</h2><p>클록에 따라 비트를 저장하고 회로의 상태가 바뀌는 과정 살펴보기</p></div><span class="group-count">3개 단원</span></div>
+      <ul class="concept-grid">
+        <li class="concept-card"><a class="concept-card-link" href="flip-flops.html">
+          <div class="concept-diagram algorithm-card-mark" aria-hidden="true">
+            <svg viewBox="0 0 250 96"><path d="M25 68H50V28H100V68H150V28H200V68H225" fill="none" stroke="#8965b8" stroke-width="3"/></svg>
+          </div>
+          <div class="concept-body"><div class="concept-name"><h3>래치와 플립플롭</h3><span>Latches and Flip-Flops</span></div>
+            <p>SR 래치와 D 래치 · 클록과 D 플립플롭 · JK·T 플립플롭</p><span class="preparing">실습 준비 중</span>
+          </div>
+        </a></li>
+        <li class="concept-card"><a class="concept-card-link" href="registers.html">
+          <div class="concept-diagram algorithm-card-mark" aria-hidden="true">
+            <svg viewBox="0 0 250 96"><text class="algorithm-big-o" style="font-size:26px" x="125" y="57">0011 → 0100</text></svg>
+          </div>
+          <div class="concept-body"><div class="concept-name"><h3>레지스터와 카운터</h3><span>Registers and Counters</span></div>
+            <p>레지스터 · 시프트 레지스터 · 동기식·비동기식 카운터</p><span class="preparing">실습 준비 중</span>
+          </div>
+        </a></li>
+        <li class="concept-card"><a class="concept-card-link" href="fsm.html">
+          <div class="concept-diagram algorithm-card-mark" aria-hidden="true">
+            <svg viewBox="0 0 250 96"><circle cx="70" cy="48" r="24"/><circle cx="180" cy="48" r="24"/><text x="70" y="53">S₀</text><text x="180" y="53">S₁</text><path d="M94 48H155M146 41L155 48L146 55" fill="none" stroke="#8965b8" stroke-width="3"/></svg>
+          </div>
+          <div class="concept-body"><div class="concept-name"><h3>유한 상태 기계</h3><span>Finite State Machines</span></div>
+            <p>상태도와 상태표 · 무어와 밀리 모델 · 순서 검출기</p><span class="preparing">실습 준비 중</span>
+          </div>
+        </a></li>
+      </ul>
+    </section>
+    <a class="back-link" href="../../index.html">← 과목 목록</a>
+  </main>
+</body>
+</html>
