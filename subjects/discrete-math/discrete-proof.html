@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>술어와 증명 · CS Knowledge</title>
   <link rel="stylesheet" href="../../shared/style.css">
+  <link rel="stylesheet" href="discrete-proof.css">
   <script src="../../shared/algorithm-lesson.js" defer></script>
+  <script src="../../shared/step-player.js" defer></script>
+  <script src="../../shared/dp-playback.js" defer></script>
+  <script src="discrete-proof.js" defer></script>
+  <script src="../../shared/account.js" defer></script>
 </head>
 <body>
   <header><a class="brand" href="../../index.html">CS Knowledge</a></header>
@@ -18,7 +23,59 @@
       <button type="button" id="tab-2" role="tab" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">반례</button>
     </div>
     <section id="lesson-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
-      <div class="array-concept"><h2 id="lesson-topic">술어와 한정자</h2><p>실습 준비 중</p></div>
+      <div class="array-concept"><h2 id="lesson-topic">술어와 한정자</h2><p id="intro"></p></div>
+      <div id="quantifiers">
+        <div class="array-controls">
+          <label>정의역 D<select id="domain"></select></label>
+          <label>술어 P(x)<select id="predicate"></select></label>
+          <label>한정자<select id="quantifier"><option>∀ 전체</option><option>∃ 존재</option></select></label>
+        </div>
+        <div class="array-visual">
+          <div class="visual-heading"><span>원소별 진리값</span><button class="reset-button" id="q-reset">초기화</button></div>
+          <div class="proof-body" aria-live="polite">
+            <div class="blocks" id="values"></div>
+            <div class="blocks" id="results"></div>
+            <div class="note" id="negation"></div>
+          </div>
+        </div>
+      </div>
+      <div id="proof-lesson" hidden>
+        <form id="proof-form">
+          <div class="array-controls">
+            <label>증명 방법<select id="method"><option>직접 증명</option><option>대우 증명</option></select></label>
+            <label>명제<select id="claim"></select></label>
+          </div>
+          <p id="proof-error" hidden></p>
+          <div class="array-visual">
+            <div class="visual-heading"><span>정수 n에 대한 증명</span><button class="reset-button" id="proof-start">시작</button></div>
+            <div class="proof-body">
+              <div class="note" id="target"></div>
+              <div id="chain"></div>
+            </div>
+          </div>
+        </form>
+        <div id="proof-feedback" class="array-feedback" aria-live="polite" hidden>
+          <strong id="proof-code"></strong><p><strong id="proof-description"></strong></p>
+        </div>
+        <div id="proof-controls" class="step-controls" hidden>
+          <button id="proof-prev" aria-label="이전 단계">←</button>
+          <div class="step-playback">
+            <div class="step-caption"><span id="proof-step"></span><label class="step-mode"><span id="proof-mode"></span><input id="proof-auto" type="checkbox" checked aria-label="자동 진행"></label></div>
+            <div id="proof-progress" class="step-progress" aria-hidden="true"></div>
+          </div>
+          <button id="proof-next" aria-label="다음 단계">→</button>
+        </div>
+      </div>
+      <div id="examples" hidden>
+        <div class="array-controls"><label>명제<select id="example"></select></label></div>
+        <div class="array-visual">
+          <div class="visual-heading"><span>반례 찾기</span><button class="reset-button" id="e-reset">초기화</button></div>
+          <div class="proof-body">
+            <div class="blocks" id="candidates"></div>
+            <div class="note" role="status" id="verdict"></div>
+          </div>
+        </div>
+      </div>
     </section>
     <a class="back-link" href="discrete-math.html">← 이산수학 단원 목록</a>
   </main>

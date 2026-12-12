@@ -1,0 +1,27 @@
+#lesson-panel [hidden] { display: none; }
+.array-controls { padding-bottom: 18px; }
+.array-controls label { flex-wrap: wrap; max-width: 100%; }
+.array-controls select { max-width: 100%; font-size: 14px; color: #654384; }
+.proof-body { padding: clamp(12px, 3vw, 24px); color: #654384; text-align: center; font-weight: 700; }
+.blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 10px; margin-bottom: 16px; }
+#results { grid-template-columns: repeat(2, 1fr); }
+.blocks > *, .note, #chain > div {
+  white-space: pre-line;
+  background: #f8f5fc;
+  border: 1px solid #e4d9ef;
+  border-radius: 12px;
+  padding: 12px 6px;
+  line-height: 1.65;
+  word-break: keep-all;
+  transition: background-color .35s, box-shadow .35s;
+}
+.note { font-size: 15px; padding: 14px; }
+.blocks button { cursor: pointer; color: inherit; font: inherit; min-height: 78px; }
+.blocks button:hover, .proof-body .selected { box-shadow: inset 0 0 0 2px #654384; }
+.proof-body .yes, #chain .yes { background: #e3f6e8; color: #236443; }
+.proof-body .no { background: #ffebeb; color: #933535; }
+#chain > div { position: relative; margin: 24px auto 0; max-width: 440px; padding: 6px; }
+#chain > div::before { content: '↓'; position: absolute; top: -25px; left: 50%; transform: translateX(-50%); color: #8668a4; line-height: 24px; }
+@media (prefers-reduced-motion: reduce) {
+  .proof-body * { transition: none !important; }
+}

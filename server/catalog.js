@@ -29,6 +29,7 @@ const collections = {
     name: "이산수학",
     units: [
       ["discrete-logic","명제와 논리"],
+      ["discrete-proof","술어와 증명"],
       ["discrete-sets","집합과 집합 연산"],
       ["discrete-relations","관계와 함수"],
       ["discrete-counting","경우의 수"],
