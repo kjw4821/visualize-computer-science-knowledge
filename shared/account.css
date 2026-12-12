@@ -1,0 +1,184 @@
+.site-account-header {
+  height: auto;
+  min-height: 80px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  padding-block: 0.75rem;
+}
+
+.account-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+.account-nav a,
+.account-nav button,
+.account-panel > a {
+  color: #654384;
+}
+
+.account-nav a,
+.account-nav button {
+  padding: 0.3rem 0.15rem;
+  text-decoration: none;
+}
+
+.account-nav button {
+  background: transparent;
+  border: 0;
+}
+
+.account-nav a:hover,
+.account-nav button:hover,
+.account-nav [aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.account-username {
+  color: #654384;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.account-page {
+  max-width: 36rem;
+}
+
+.account-panel {
+  margin: 1rem 0;
+  padding: 0.85rem 1rem;
+  color: #654384;
+  background: #faf6ff;
+  border: 1px solid #e4d8ef;
+  border-radius: 12px;
+}
+
+.account-controls,
+.account-controls label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.account-controls input,
+.account-controls button,
+.lesson-account-controls a {
+  border: 1px solid #bda5d1;
+  border-radius: 8px;
+  padding: 0.42rem 0.65rem;
+  font: inherit;
+}
+
+.account-controls input {
+  width: 9rem;
+  max-width: 100%;
+  background: white;
+  color: #654384;
+}
+
+.account-controls button,
+.lesson-account-controls a {
+  background: #654384;
+  color: white;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.account-form,
+.account-form label {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.account-form {
+  margin-bottom: 1rem;
+  gap: 0.85rem;
+}
+
+.account-form input {
+  width: 100%;
+}
+
+.account-form button {
+  align-self: start;
+}
+
+.account-panel > a {
+  display: inline-block;
+  margin-top: 0.65rem;
+}
+
+.lesson-account-controls {
+  margin-block: 0.75rem;
+}
+
+.lesson-account-controls .account-cancel-completion {
+  background: #fff;
+  color: #654384;
+}
+
+@media (max-width: 640px) {
+  .site-account-header {
+    min-height: 68px;
+  }
+}
+
+.account-controls button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.account-status {
+  margin: 0.5rem 0 0;
+}
+
+.account-status:empty {
+  margin: 0;
+}
+
+.account-panel table {
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+}
+
+.account-panel caption {
+  font-weight: 700;
+  text-align: left;
+}
+
+.account-panel th,
+.account-panel td {
+  padding: 0.35rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #e4d8ef;
+}
+
+.account-completed {
+  color: #266340;
+}
+.learning-page { max-width: 52rem; }
+.learning-page .account-panel { display: grid; gap: 0.75rem; }
+.learning-overall, .learning-subject {
+  padding: 0.9rem 1rem;
+  border: 1px solid #e4d8ef;
+  border-radius: 12px;
+  background: #fff;
+  color: #654384;
+}
+.learning-overall h2 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+.learning-subject summary { cursor: pointer; font-weight: 700; }
+.learning-state { margin-inline-start: 0.7rem; font-size: 0.85rem; }
+.learning-meter { display: grid; gap: 0.3rem; margin-top: 0.5rem; font-size: 0.9rem; }
+.learning-meter progress { width: 100%; accent-color: #654384; }
+.learning-subject-complete { background: #f1faf4; color: #266340; border-color: #b6d8c0; }
+.learning-subject-complete progress { accent-color: #266340; }
+.learning-subject ul { padding-inline-start: 1.3rem; }
+.learning-subject li { margin-block: 0.4rem; }
+.learning-subject li a { color: #654384; }
+.learning-subject li span { margin-inline-start: 0.65rem; font-size: 0.85rem; }
