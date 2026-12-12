@@ -72,10 +72,9 @@ function connectTurso(databaseUrl, token, request = fetch) {
     async transaction(work) {
       const execute = connection();
       try {
-        const [, { rows: [settings] }] = await execute([
-          ['PRAGMA foreign_keys = 1'], ['PRAGMA foreign_keys'], ['BEGIN IMMEDIATE'],
-        ], false);
+        const [{ rows: [settings] }] = await execute([['PRAGMA foreign_keys']], false);
         if (settings?.foreign_keys !== 1) throw new Error('Turso foreign key checks are disabled.');
+        await execute([['BEGIN IMMEDIATE']], false);
         const result = await work(async (statements) => {
           const results = [];
           for (let offset = 0; offset < statements.length; offset += 100) {
