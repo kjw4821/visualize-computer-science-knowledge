@@ -52,6 +52,13 @@
 - 완료한 단원에서 ‘완료 취소’를 누르면 로그인한 계정의 해당 단원 기록을 삭제한다. 단원 목록의 완료 표시와 관리자 집계는 다음 조회에 반영한다.
 - `shared/account.js`는 계정과 완료 상태를 표시한다. 완료 기록은 계정과 단원 ID로 저장하며 관리자 API는 계정별 완료 수를 조회한다. 로컬은 SQLite, Render 배포는 Turso를 사용한다. 로컬 계정과 배포 설정은 README를 참고한다.
 
+#### Render 배포와 Turso 오류 진단
+
+- 저장소 루트의 `render.yaml`을 Blueprint로 연결한다. Node.js 24.x에서 `npm ci`와 `npm start`를 사용하고 `/api/health`로 상태를 확인한다. Render 환경 변수로 `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `TEST_PASSWORD`, `ADMIN_PASSWORD`를 설정한다. Turso는 libSQL DB URL과 읽기·쓰기 토큰을 사용한다. 두 배포용 비밀번호는 서로 다른 5~256자 값이다.
+- `server/turso.js`는 같은 HTTP 요청에 `PRAGMA foreign_keys` 조회와 `BEGIN IMMEDIATE`를 보낸다. 외래 키 조회값이 `1`이면 반환된 연결 식별자(`baton`)를 사용해 SQL을 실행하고 커밋한다. 실패 시 롤백을 시도한다.
+- 응답의 SQL 오류를 연결 식별자 누락보다 먼저 보고한다. `BLOCKED`와 함께 SQL 읽기가 금지됐다는 메시지가 표시되면 Turso 대시보드에서 해당 DB의 Read/Write 차단 설정을 확인한다. 이번 배포에서 확인한 읽기 차단은 DB 설정에서 비롯됐다.
+- `Turso did not retain the transaction connection` 오류에는 직전 요청의 SQL 명령이 표시된다. Read/Write 차단 해제 후에도 이 오류가 재현돼 조회와 트랜잭션 시작을 한 요청으로 묶었다. 정상·외래 키 검사 비활성화·연결 식별자 누락은 모의 응답으로 검증했으며, 변경 후 실제 Render 배포 결과는 아직 확인되지 않았다.
+
 `shared/style.css`는 공통 화면 스타일, `shared/step-player.js`의 `StepPlayer`는 타이머와 취소된 콜백을 관리한다. 생성자 기본값은 2초이므로 새 기본 실습은 `new StepPlayer(1000)`으로 간격을 명시한다. 자료구조별 `*-model.js`는 연산과 단계 상태, 화면 스크립트는 렌더링과 조작을 담당한다. 힙·해시 테이블은 `shared/lesson-player.js`의 `mountLesson`을 재사용하고, 자료구조 그래프는 `subjects/data-structures/graph/graph.js`에서 재생을 관리한다. 알고리즘 수업의 공통 탭 처리는 `shared/algorithm-lesson.js`를 참고한다.
 
 ### 자료구조

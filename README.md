@@ -1,17 +1,23 @@
 # CS Visual Lab
 
-CS Visual Lab은 컴퓨터공학 개념을 브라우저에서 직접 실습하는 학습 사이트입니다. 배열의 원소가 이동하고, 연결 리스트의 참조가 바뀌고, 그래프의 최단 거리가 갱신되는 과정을 현재 단계의 코드와 함께 확인할 수 있습니다.
+**[웹사이트 바로가기](https://visualize-computer-science-knowledge.onrender.com)** · [다익스트라 실습 열기](https://visualize-computer-science-knowledge.onrender.com/subjects/algorithms/shortest-path/algorithm-shortest-path.html)
 
-**[CS Visual Lab 바로가기](https://kjw4821.github.io/visualize-computer-science-knowledge/)**
+CS Visual Lab은 컴퓨터공학 개념을 직접 실험할 수 있는 웹 학습 사이트입니다. 그래프의 간선 가중치를 바꿔 최단 경로를 비교하거나, 논리식의 입력을 바꿔 진리표에서 결과가 달라지는 행을 확인할 수 있습니다.
 
-## 학습할 수 있는 내용
+로그인 없이 모든 실습을 이용할 수 있습니다. 학습 진도를 저장하려면 회원가입 후 각 단원에서 **학습 완료**를 선택하세요.
 
-| 과목 | 제공 단원 |
-| --- | --- |
-| 자료구조 · 8개 단원 | 배열, 연결 리스트, 스택, 큐, 트리, 힙, 그래프, 해시 테이블 |
-| 알고리즘 · 8개 단원 | 알고리즘 분석 기초, 정렬, 탐색, 분할 정복, 최단 경로, 최소 신장 트리, 동적 계획법, 계산 복잡도 이론 |
+## 학습 콘텐츠
 
-이산수학, 확률과 랜덤변수, 유닉스 시스템, 디지털 논리와 회로는 향후 확장을 계획한 과목입니다.
+6개 과목에서 학습 완료를 기록할 수 있는 단원은 총 **47개**입니다.
+
+| 과목 | 단원 수 | 주요 학습 내용 |
+| --- | ---: | --- |
+| 자료구조 | 8 | 배열, 연결 리스트, 스택, 큐, 트리, 힙, 그래프, 해시 테이블 |
+| 알고리즘 | 8 | 알고리즘 분석, 정렬, 탐색, 분할 정복, 최단 경로, 최소 신장 트리, 동적 계획법, 계산 복잡도 이론 |
+| 이산수학 | 7 | 명제와 논리, 집합, 관계와 함수, 경우의 수, 수학적 귀납법과 점화식, 그래프, 트리 |
+| 확률과 랜덤변수 | 8 | 사건과 확률, 조건부 확률, 베이즈 정리, 기댓값과 분산, 이산·연속 분포, 결합분포, 표본 |
+| 유닉스 시스템 | 8 | 셸, 파일 권한과 입출력, 프로세스, 시그널, 파이프, 프로세스 간 통신, 파일 잠금 |
+| 디지털 논리와 회로 | 8 | 수 표현, 논리 게이트, 불 대수, 조합 논리회로, 플립플롭, 레지스터, 유한 상태 기계 |
 
 ## 첫 실습으로 최단 경로 찾아보기
 
@@ -22,14 +28,55 @@ CS Visual Lab은 컴퓨터공학 개념을 브라우저에서 직접 실습하�
 
 다른 단원에서는 같은 배열을 여섯 가지 방식으로 정렬하거나, 병합 정렬의 재귀 호출 트리에서 두 자식 배열이 하나로 합쳐지는 과정을 따라갈 수 있습니다.
 
-## Express 서버 실행
+## 주요 화면과 기능
 
-Node.js 24에서 아래 명령을 실행한 뒤 [http://localhost:3000](http://localhost:3000)을 엽니다.
+| 화면 | 이용 방법 |
+| --- | --- |
+| 과목 목록 | 과목을 선택하고 단원별 대표 도식과 학습 범위를 확인합니다. |
+| 단원 실습 | 탭에서 세부 주제를 선택하고 입력값을 바꿔 그림, 표, 계산 결과를 비교합니다. |
+| 단계별 재생 | 이전·다음 버튼으로 특정 단계의 코드와 설명을 다시 봅니다. 자동 진행을 끌 수 있는 실습에서는 원하는 속도로 이동합니다. |
+| 내 학습 현황 | 전체 및 과목별 진행률을 확인하고 과목을 펼쳐 완료한 단원을 찾습니다. 단원에서 **완료 취소**를 선택하면 기록을 지울 수 있습니다. |
+| 관리자 학습 기록 | 관리자 계정으로 사용자별 완료 단원 수를 조회합니다. |
+
+## 기술 스택과 시스템 구조
+
+브라우저에서 HTML, CSS, JavaScript와 SVG로 실습을 실행합니다. Render에서 실행하는 Node.js·Express 서버는 정적 파일을 제공하고 로그인과 학습 기록 요청을 처리합니다.
+
+```mermaid
+flowchart TD
+    A["브라우저"] -->|"페이지 요청"| B["Express 서버"]
+    A <-->|"계정 및 학습 기록 API"| B
+    B -->|"로컬 실행"| C["SQLite"]
+    B -->|"Render 배포"| D["Turso · libSQL"]
+```
+
+## 프로젝트 구조
+
+| 경로 | 역할 |
+| --- | --- |
+| [index.html](index.html) · [app.js](app.js) | 메인 화면과 과목 탐색 |
+| [account.html](account.html) · [shared/account.js](shared/account.js) | 회원가입, 로그인, 학습 현황과 관리자 화면 |
+| [subjects/](subjects/) | 과목별 단원 목록, 실습 화면, 연산과 단계별 상태를 만드는 모델 |
+| [shared/style.css](shared/style.css) · [shared/step-player.js](shared/step-player.js) | 공통 스타일과 단계별 재생 타이머 |
+| [assets/](assets/) | 화면에 사용하는 정적 리소스 |
+| [server/index.js](server/index.js) · [server/catalog.js](server/catalog.js) | 서버 실행, 계정 및 학습 기록 API, 과목과 단원 목록 |
+| [server/database.js](server/database.js) · [server/turso.js](server/turso.js) | 데이터베이스 초기화와 저장소 연결 |
+| [render.yaml](render.yaml) | Render 빌드와 실행 설정 |
+
+## 로컬 실행
+
+Node.js 24.x와 npm이 설치된 환경에서 다음 명령을 실행합니다.
 
 ```sh
+git clone https://github.com/kjw4821/visualize-computer-science-knowledge.git
+cd visualize-computer-science-knowledge
 npm ci
 npm start
 ```
+
+[http://localhost:3000](http://localhost:3000)에서 사이트를 열 수 있습니다. 테스트는 프로젝트 루트에서 `npm test`로 실행합니다.
+
+### 로컬 기본 계정
 
 | 아이디 | 로컬 기본 비밀번호 | 기능 |
 | --- | --- | --- |
@@ -40,28 +87,23 @@ npm start
 
 첫 실행 시 로컬 DB `.data/cs-visual-lab.db`에 두 계정과 학습 가능한 단원 47개를 등록합니다. 비밀번호는 솔트를 사용해 해시로 저장하고 완료 기록은 계정·단원별로 한 건씩 저장합니다. 첫 실행 전에 `.env.example`을 `.env`로 복사해 초기 비밀번호를 지정할 수 있습니다. 이미 생성된 계정의 비밀번호는 시작 시 유지됩니다.
 
-| 파일 | 역할 |
+## Render와 Turso 배포
+
+1. Turso에서 데이터베이스를 생성하고 libSQL URL과 읽기·쓰기 권한이 있는 인증 토큰을 준비합니다.
+2. Render에서 이 저장소의 [render.yaml](render.yaml)을 Blueprint로 연결하고 아래 환경 변수를 설정합니다.
+3. 배포 후 [/api/health](https://visualize-computer-science-knowledge.onrender.com/api/health)에서 서버 상태를 확인합니다. 테스트 계정으로 단원을 완료한 뒤 다시 로그인해 기록이 유지되는지 확인합니다.
+
+| 환경 변수 | 설정값 |
 | --- | --- |
-| `server/index.js` | 페이지 제공, 초기 데이터 등록, 계정과 학습 기록 API |
-| `server/database.js` | 로컬 SQLite와 Turso 연결 |
-| `shared/account.js` | 로그인, 단원 완료 표시, 관리자 조회 화면 |
+| `TURSO_DATABASE_URL` | Turso 데이터베이스 URL |
+| `TURSO_AUTH_TOKEN` | 데이터베이스 인증 토큰 |
+| `TEST_PASSWORD` | 배포용 테스트 계정 초기 비밀번호 |
+| `ADMIN_PASSWORD` | 배포용 관리자 계정 초기 비밀번호 |
 
-## Render 배포
+배포용 비밀번호는 서로 다른 5~256자 값으로 설정합니다. 인증 토큰과 배포용 비밀번호는 저장소에 올리지 않습니다.
 
-1. Turso에서 데이터베이스를 만들고 데이터베이스 URL과 쓰기 권한이 있는 인증 토큰을 준비합니다.
-2. Render에서 이 저장소의 `render.yaml`을 사용하는 Blueprint를 생성합니다. `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `TEST_PASSWORD`, `ADMIN_PASSWORD`를 등록합니다. 두 배포용 비밀번호는 각각 다른 5~256자 값으로 설정합니다.
-3. 배포 URL에서 `test`로 로그인해 단원 하나를 완료하고 단원 목록에서 완료 표시를 확인합니다. `admin`의 **관리자 학습 기록**에서 해당 계정의 완료 단원 수를 확인합니다.
+## 프로젝트 정보
 
-## 정적 학습 화면과 코드 구성
+김정완 · 웹 프로그래밍 텀 프로젝트
 
-HTML, CSS, JavaScript로 만든 정적 웹사이트입니다. 저장소를 내려받고 `index.html`을 브라우저에서 열면 별도 설치나 빌드 없이 실행할 수 있습니다.
-
-| 파일 | 역할 |
-| --- | --- |
-| `index.html` | 과목 선택 화면 |
-| `subjects/data-structures/data-structures.html`, `subjects/algorithms/algorithms.html` | 과목별 단원 목록과 권장 학습 순서 |
-| `*-model.js` | 연산 수행과 단계별 상태 생성 |
-| `shared/step-player.js` | 단계별 재생 타이머 관리 |
-| `shared/style.css` | 수업 화면과 시각화의 공통 스타일 |
-
-개발용 테스트는 저장소 루트에서 `node --test`로 실행합니다. 단원별 구현 현황과 화면·재생 규칙은 [AGENTS.md](AGENTS.md)에서 확인할 수 있습니다.
+단원별 구현 내용과 공통 UI 규칙은 [AGENTS.md](AGENTS.md)에 정리되어 있습니다.
