@@ -75,18 +75,22 @@ function systemLesson(index, description, title, fields, build, configure = () =
       if (unlocking) prepare();
 
       const current = frame || example.steps[0];
-      syncChildren(root.querySelector('ol'), example.lines, 'li', (li, line, i) => {
-        li.textContent = line;
-        if (current.line === i) li.setAttribute('aria-current', 'step');
-        else li.removeAttribute('aria-current');
-      });
-      syncChildren(root.querySelector('.sys-state'), current.rows, 'div', (row, cells) => {
-        syncChildren(row, cells, 'span', (cell, item) => {
-          const [value, state = ''] = Array.isArray(item) ? item : [item];
-          cell.textContent = value;
-          cell.className = state;
-        });
-      });
+      renderSystem(root, example.lines, current);
     }
+  });
+}
+
+function renderSystem(root, lines, current) {
+  syncChildren(root.querySelector('ol'), lines, 'li', (li, line, i) => {
+    li.textContent = line;
+    if (current.line === i) li.setAttribute('aria-current', 'step');
+    else li.removeAttribute('aria-current');
+  });
+  syncChildren(root.querySelector('.sys-state'), current.rows, 'div', (row, cells) => {
+    syncChildren(row, cells, 'span', (cell, item) => {
+      const [value, state = ''] = Array.isArray(item) ? item : [item];
+      cell.textContent = value;
+      cell.className = state;
+    });
   });
 }

@@ -1,0 +1,20 @@
+.communication .sys-card .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.communication .sys-inputs input[type=checkbox] { width: 18px; height: 18px; accent-color: #654384; }
+.communication .sys-inputs input[pattern] { width: 112px; }
+.communication .sys-inputs select { max-width: 100%; min-width: 0; }
+.communication .sys-inputs label { max-width: 100%; }
+.communication .sys-card strong { display: block; }
+.communication .sys-card strong + br { display: none; }
+.communication .sys-card button:disabled { opacity: .5; cursor: default; }
+.communication .actions output { font-weight: 700; }
+.communication .sys-state .active { border-color: #654384; }
+.communication .sys-state .bad { border-color: #db8796; }
+.communication .sys-state .ok { border-color: #8fceaf; }
+@media(min-width:861px) {
+  .communication .sys-layout { grid-template-columns: 35fr 65fr; }
+}
+@media(max-width:480px) {
+  .communication .sys-state { min-width: 285px; }
+  .communication .sys-state span { font-size: .8rem; }
+  .communication .visual-heading { flex-wrap: wrap; }
+}
